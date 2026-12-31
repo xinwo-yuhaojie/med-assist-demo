@@ -1001,7 +1001,7 @@
           '.auth-gender-off{flex:1;min-height:54px;border-radius:14px;border:2px solid #ddd!important;background:#fff!important;color:#111!important;font-size:18px;font-weight:800;cursor:pointer;}',
           /* 排版优化：顶栏副标题手机隐藏防换行拥挤；底栏按钮文字不换行不重叠 */
           '@media (max-width:1023px){.topbar .logo .sub{display:none!important}.topbar .logo{font-size:1.02em;line-height:1.25}.tabbar button{white-space:nowrap;letter-spacing:0;padding:6px 1px}}',
-          '#kbHomePill{display:none;position:fixed;top:calc(var(--topbar-h,64px) + 8px);right:calc(10px + env(safe-area-inset-right,0px));z-index:120;min-height:46px;padding:11px 18px;border:0;border-radius:999px;background:var(--c-primary);color:#fff;font-size:16px;font-weight:800;box-shadow:var(--c-shadow-lg);cursor:pointer}',
+          '#kbHomePill{display:none;position:fixed;bottom:calc(var(--tabh,64px) + var(--sab,0px) + 12px);left:calc(64px + env(safe-area-inset-left,0px));z-index:120;min-height:46px;padding:11px 18px;border:0;border-radius:999px;background:var(--c-primary);color:#fff;font-size:16px;font-weight:800;box-shadow:var(--c-shadow-lg);cursor:pointer}',
           /* 服药提醒：手机端改为从顶部滑出的卡片（不再全屏遮挡），✕ 关闭在卡片右上角 */
           '@media (max-width:1023px){',
           '@keyframes kbRemDrop{from{transform:translateY(-105%)}to{transform:translateY(0)}}',
@@ -2961,10 +2961,21 @@ html { overflow-x: hidden; }
 .entry-card .e-main { flex: 1 1 auto; min-width: 0; display: block; }
 .entry-card .e-nm {
   font-weight: 800; font-size: 1.04em; line-height: 1.4; color: var(--c-text);
-  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  display: block; align-items: center; gap: 6px;
 }
+.entry-card .e-nm .entry-badge { display: inline-block; margin-left: 6px; vertical-align: middle; }
 .entry-card .e-ds { display: block; font-size: .76em; line-height: 1.55; color: var(--c-text-sub); margin-top: 4px; }
 .entry-card .e-go { display: block; font-size: .72em; color: var(--c-primary); font-weight: 700; margin-top: 6px; }
+/* v54：窄屏（<768px）入口卡改「上下结构」——图标在上、文字在下。
+ * 根因与 meds 模式卡同款：flex row 里中文文本块的 min-content = 单字宽，
+ * 两列 grid 下每卡内容宽仅 ~147px，减去 50px 图标后文字区不足，
+ * 标题与描述被压成一字一行（用户截图确认全部 8 张入口卡竖排）。
+ * 上下布局让文字独占整卡宽度（~147px），中文正常横排；
+ * ≥768px 列宽 ≥230px，横排（图标左、文字右）空间充足，维持原样式。 */
+@media (max-width: 767px) {
+  .entry-card { flex-direction: column; align-items: stretch; }
+  .entry-card .e-ic { margin-bottom: 10px; }
+}
 .entry-badge {
   font-size: .66em; font-weight: 800; padding: 2px 10px; border-radius: 999px;
   background: var(--c-accent); color: #1A1A1A; white-space: nowrap;
@@ -3379,7 +3390,7 @@ body.family-mode .simple-toggle-card { display: none !important; }
 .auth-x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:1px solid #e5e5e5;background:#fafafa;color:#999;font-size:18px;font-weight:800;cursor:pointer;z-index:10;display:flex;align-items:center;justify-content:center}
 #authMsg{margin-top:10px;min-height:22px;color:#d32f2f;font-size:15px;font-weight:600}
 /* ===== 返回键 / 快捷球 / 漏服提示条 ===== */
-#kbBackPill{display:none;position:fixed;top:calc(var(--topbar-h,64px) + 8px);left:10px;z-index:120;min-height:46px;padding:11px 16px;border:0;border-radius:999px;background:var(--c-primary);color:#fff;font-size:16px;font-weight:800;box-shadow:var(--c-shadow-lg);cursor:pointer}
+#kbBackPill{display:none;position:fixed;bottom:calc(var(--tabh,64px) + var(--sab,0px) + 12px);left:10px;z-index:120;min-height:46px;padding:11px 16px;border:0;border-radius:999px;background:var(--c-primary);color:#fff;font-size:16px;font-weight:800;box-shadow:var(--c-shadow-lg);cursor:pointer}
 #kbQuickFab{display:none;position:fixed;right:12px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:119;width:54px;height:54px;border-radius:50%;border:0;background:#f0a020;color:#fff;font-size:24px;box-shadow:0 6px 18px rgba(0,0,0,.32);cursor:pointer}
 /* v35 修复：矮屏手机上 ⚡ 面板「最上面几项看不见」
    根因：面板 bottom:158px 定位，但内有 12 项 x 48px ≈ 590px 高。
@@ -3818,11 +3829,10 @@ body.simple-mode #kbCockpit .cp-foot { display: none; }
 }
 .voice-state.show { transform: translate(-50%, 0); }
 
-/* ---------- 「← 返回」「⌂ 回首页」浮动键：分居顶栏下沿左右两端 ----------
- * 原来两键同在 top:8px / left:10px：既压住顶栏标题，又互相重叠（实测截图确认）。
- * 现分别锚定顶栏下沿左右两端，与居中的语音条互不重叠；配色统一为品牌主色。 */
+/* ---------- 「← 返回」「⌂ 回首页」浮动键：左下并排（拇指区） ----------
+ * v54：从顶栏下沿改到底部——顶部已挤满态势条/语音条/toast，浮键压内容；
+ * 且聊天页隐藏（避免压输入框），两键并排留 8px 间距，避开右下 ⚡ 浮钮。 */
 #kbBackPill { left: 10px; }
-#kbHomePill { left: auto; right: 10px; }
 
 /* ---------- 首页问候：衬线大字 + 更轻的左饰线 ---------- */
 .home-hero { border-left: 6px solid var(--c-primary); border-radius: 0 var(--radius) var(--radius) 0; }
@@ -11848,14 +11858,13 @@ EMC.Care = (function () {
     var st = window.__kbNavStack || [];
     var bk = $id('kbBackPill');
     var showBk = mob && S.tab !== 'home' && st.length > 0;
-    if (bk) bk.style.display = showBk ? 'block' : 'none';
+    var showBkFinal = showBk && S.tab !== 'chat';
+    if (bk) bk.style.display = showBkFinal ? 'block' : 'none';
     var hp = $id('kbHomePill');
     if (hp) {
-      hp.style.display = (mob && (S.tab !== 'home' || document.body.classList.contains('simple-mode') || document.body.classList.contains('family-mode'))) ? 'block' : 'none';
-      /* v45：回首页键固定右上（right 由样式表控制），不再动态设 left——
-       * 原来紧挨返回键的 left:122px 会与样式表的 right 叠加，
-       * 把按钮横向拉满成半屏宽（实测截图确认）。 */
-      hp.style.left = '';
+      hp.style.display = (mob && S.tab !== 'chat' && (S.tab !== 'home' || document.body.classList.contains('simple-mode') || document.body.classList.contains('family-mode'))) ? 'block' : 'none';
+      /* v54：两键都在左下并排（返回键右侧 54px）；聊天页隐藏避免压输入框 */
+      hp.style.left = showBkFinal ? '106px' : '10px';   /* 返回键宽约 88px + 8px 间距 */
     }
     var fab = $id('kbQuickFab');
     if (fab) fab.style.display = mob ? 'block' : 'none';
