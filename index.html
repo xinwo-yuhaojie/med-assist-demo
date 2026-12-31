@@ -4454,7 +4454,7 @@ body.simple-mode #kbCockpit .cp-foot { display: none; }
         <div class="card-title">🛡️ 用药风险智能筛查 <span class="tag" id="ruleCount">规则库自动匹配</span></div>
         <div class="risk-hero" id="riskHero"></div>
       <button class="btn" id="btnScreen">重新筛查我的用药</button>
-      <div class="small muted" style="margin-top:8px">筛查维度：药物相互作用、重复用药、老年慎用药物、服用时间合理性、多重用药。</div>
+      <div class="small muted" style="margin-top:8px">筛查维度：药物相互作用、重复用药、老年慎用药物（含 Beers 清单 9 组）、服用时间合理性、多重用药，以及<b>与食物 / 中药的相互影响（西柚 / 酒精 / 浓茶 / 牛奶 / 甘草 / 圣约翰草）</b>——在后下方「新药冲突自查」输入即可验证。</div>
       </div>
       <!-- 新药冲突自查（v7 F2） -->
       <div id="riskSelfCheck"></div>
@@ -5194,7 +5194,24 @@ EMC.RULES = [
     detail: '肠溶片需快速通过胃部进入肠道溶解，餐后服用会延长胃内停留时间，增加胃黏膜刺激。',
     advice: '建议改为早餐前 30 分钟或睡前空腹服用，整片吞服不可嚼碎。'
   }
-];
+]
+
+/* ---------- 3b. 规则库扩容至 54 条 + Beers 清单 + 食物/中药词表（v46，与小程序版同源） ----------
+ * 来源：小程序版 utils/data.js 同一套规则工程。r01-r20 与上方原有规则同源一致，
+ * 此处只追加小程序版新增的 34 条（相互作用 18 / 食物 7 / 中药保健品 3 / 重复用药 3 /
+ * 服用间隔 1 / 服用时间 2），以及 Beers 老年潜在不适当用药 9 组、
+ * 食物/中药词表 6 类（西柚 / 酒精 / 浓茶 / 牛奶 / 甘草 / 圣约翰草）。
+ * 食物条目 cls 留空、无 best 字段：不参与 cls 类规则与服用时间推荐偏差，避免误报；
+ * tokens 由 Engine.tokens(d) 通用生成（id/name/alias/cat）。
+ * 用户在「新药冲突自查」里输入食物名（如"西柚"）即可演示食物 × 药物筛查。 */
+EMC.RULES = EMC.RULES.concat([ { id: 'r21', level: 'high', type: '重复用药', a: [ 'benazepril', 'cls:acei' ], b: [ 'valsartan', 'irbesartan', 'cls:arb' ], title: '普利类 + 沙坦类同服：双重阻断风险高', detail: '普利类与沙坦类作用于同一通路，同服并不能增效，却显著增加高钾血症、低血压与急性肾损伤风险。', advice: '常规治疗只选其一。请携带全部药盒请医生确认，切勿自行叠加。' }, { id: 'r22', level: 'medium', type: '食物', a: [ 'metformin', 'cls:biguanide' ], b: [ '酒精', '白酒', '酒' ], title: '二甲双胍 + 饮酒：乳酸酸中毒风险', detail: '饮酒（尤其空腹大量饮酒）可加重二甲双胍相关的乳酸酸中毒风险，也可诱发低血糖。', advice: '服药期间尽量不要饮酒；如必须饮，务必少量并随餐，避免空腹。' }, { id: 'r23', level: 'medium', type: '食物', a: [ 'glibenclamide', 'glimepiride', 'cls:sulfonylurea', 'insulin', 'cls:insulin' ], b: [ '酒精', '白酒', '酒' ], title: '降糖药 + 饮酒：严重低血糖风险', detail: '酒精抑制肝糖输出，与磺脲类或胰岛素同服可引发严重且持久的低血糖，后果危险。', advice: '服药期间严格限酒，切忌空腹饮酒；饮酒后注意监测血糖。' }, { id: 'r24', level: 'medium', type: '相互作用', a: [ 'metformin', 'glibenclamide', 'glimepiride', 'cls:sulfonylurea', 'insulin', 'cls:insulin' ], b: [ 'metoprolol', 'bisoprolol', 'cls:betablocker' ], title: '降糖药 + β阻滞剂：低血糖症状被掩盖', detail: 'β阻滞剂会掩盖心慌、手抖等低血糖预警症状，使老人无法及时察觉低血糖。', advice: '用药期间以血糖监测为准，不能凭感觉；出现冷汗、饥饿感应立即测血糖。' }, { id: 'r25', level: 'medium', type: '相互作用', a: [ 'amlodipine', 'nifedipine', 'cls:ccb', 'verapamil', 'diltiazem', 'cls:ccbnd' ], b: [ 'metoprolol', 'bisoprolol', 'cls:betablocker' ], title: '钙通道阻滞剂 + β阻滞剂：心动过缓风险', detail: '两类药同服可叠加减慢心率与抑制心脏传导，引起明显心动过缓、乏力甚至晕厥。', advice: '此联用需医生权衡，注意监测心率；心率持续低于 55 次/分应就诊。' }, { id: 'r26', level: 'high', type: '相互作用', a: [ 'verapamil', 'diltiazem', 'cls:ccbnd' ], b: [ 'digoxin', 'cls:cardiac' ], title: '维拉帕米/地尔硫卓 + 地高辛：血药浓度升高', detail: '两类药可抑制地高辛排泄，使血药浓度明显升高，诱发恶心、视物异常与心律失常。', advice: '必须同服时需医生调整地高辛剂量并监测血药浓度，切勿自行叠加。' }, { id: 'r27', level: 'high', type: '相互作用', a: [ 'verapamil', 'diltiazem', 'cls:ccbnd' ], b: [ 'metoprolol', 'bisoprolol', 'cls:betablocker' ], title: '非二氢吡啶类 + β阻滞剂：传导阻滞风险', detail: '维拉帕米、地尔硫卓与β阻滞剂同用可严重减慢心率与房室传导，诱发晕厥与心衰。', advice: '一般避免同服；如医生认为必要，应在监测心率与心电图下进行。' }, { id: 'r28', level: 'medium', type: '相互作用', a: [ 'amiodarone' ], b: [ 'simvastatin', 'atorvastatin', 'cls:statin' ], title: '胺碘酮 + 他汀类：肌病风险', detail: '胺碘酮抑制他汀代谢，使血药浓度升高，增加肌痛与横纹肌溶解风险。', advice: '同服期间注意肌肉酸痛与尿色；必要时请医生调整他汀种类或剂量。' }, { id: 'r29', level: 'medium', type: '相互作用', a: [ 'simvastatin', 'atorvastatin', 'cls:statin' ], b: [ 'fenofibrate', 'cls:fibrate' ], title: '他汀类 + 贝特类：横纹肌溶解风险', detail: '两类调脂药同用增加肌病与横纹肌溶解风险，老年、肾功能下降者更高。', advice: '此联用需医生严格评估；出现肌肉酸痛无力立即就诊查肌酸激酶。' }, { id: 'r30', level: 'medium', type: '中药保健品', a: [ 'warfarin', 'cls:anticoagulant', 'aspirin', 'cls:antiplatelet', 'clopidogrel' ], b: [ '丹参', '当归', '银杏', '人参', '鱼油', '大蒜', '月见草' ], title: '抗栓药 + 中药/保健品：出血风险增加', detail: '丹参、当归、银杏、人参、鱼油、大蒜等可增强抗血小板/抗凝作用，叠加出血风险。', advice: '同服前务必告知医生；手术、拔牙前 1-2 周应停用相关保健品。' }, { id: 'r31', level: 'medium', type: '食物', a: [ 'warfarin', 'cls:anticoagulant' ], b: [ '深绿蔬菜', '菠菜', '西兰花', '维生素K', '动物肝脏' ], title: '华法林 + 富含维生素 K 食物：药效被削弱', detail: '维生素 K 是华法林的"解药"，短期内大量摄入深绿叶菜可削弱抗凝效果，增加血栓风险。', advice: '不是不能吃，而是保持每天摄入量稳定，不要突然增减；定期复查 INR。' }, { id: 'r32', level: 'medium', type: '相互作用', a: [ 'aspirin', 'cls:antiplatelet', 'clopidogrel' ], b: [ 'sertraline', 'cls:ssri' ], title: '抗血小板药 + 抗抑郁药（SSRI）：出血风险', detail: 'SSRI 类抗抑郁药影响血小板功能，与抗血小板药同服增加消化道与皮下出血风险。', advice: '需要同服时请医生评估；注意黑便、牙龈出血与皮肤瘀斑。' }, { id: 'r33', level: 'medium', type: '相互作用', a: [ 'ibuprofen', 'cls:nsaid' ], b: [ 'sertraline', 'cls:ssri' ], title: '止痛药 + 抗抑郁药（SSRI）：胃肠道出血', detail: '两类药均增加消化道出血风险，同服时风险叠加，老年人更高。', advice: '止痛首选对乙酰氨基酚；确需止痛药应短期、随餐并加护胃措施。' }, { id: 'r34', level: 'high', type: '相互作用', a: [ 'ibuprofen', 'cls:nsaid' ], b: [ 'methotrexate', 'cls:antimetabolite' ], title: '止痛药 + 甲氨蝶呤：骨髓抑制风险', detail: '解热镇痛药可减少甲氨蝶呤排泄，使其毒性（骨髓抑制、肾损害）显著增加。', advice: '严禁自行同服；类风湿患者止痛需先咨询医生。' }, { id: 'r35', level: 'medium', type: '相互作用', a: [ 'ibuprofen', 'cls:nsaid' ], b: [ 'lithium', 'cls:lithium' ], title: '止痛药 + 锂盐：锂中毒风险', detail: '解热镇痛药可升高血锂浓度，引发颤抖、意识模糊等锂中毒表现。', advice: '避免同服；必须使用时需监测血锂浓度。' }, { id: 'r36', level: 'medium', type: '相互作用', a: [ 'hydrochlorothiazide', 'furosemide', 'cls:diuretic' ], b: [ 'lithium', 'cls:lithium' ], title: '利尿剂 + 锂盐：锂中毒风险', detail: '利尿剂改变钠平衡，使锂重吸收增加、血锂升高，可致锂中毒。', advice: '避免同服；确需联用应密切监测血锂与电解质。' }, { id: 'r37', level: 'high', type: '相互作用', a: [ 'furosemide', 'cls:diuretic' ], b: [ 'amikacin', 'cls:aminoglycoside' ], title: '利尿剂 + 氨基糖苷类：耳毒性叠加', detail: '两类药均有耳毒性，同用可加重听力损害（可不可逆）。', advice: '一般避免同用；必要时监测听力与肾功能。' }, { id: 'r38', level: 'medium', type: '相互作用', a: [ 'levofloxacin', 'cls:quinolone' ], b: [ 'calcium', 'cls:mineral', 'antacid', 'cls:antacid', 'ferrous', 'cls:iron', '铁剂' ], title: '喹诺酮类 + 钙/铁/抗酸药：吸收失效', detail: '金属离子与喹诺酮类在肠道结合，使抗菌药吸收大幅下降、治疗失败。', advice: '两类药间隔 2-4 小时以上服用（先服抗生素，再间隔后服钙铁）。' }, { id: 'r39', level: 'medium', type: '相互作用', a: [ 'warfarin', 'cls:anticoagulant' ], b: [ 'levofloxacin', 'cls:quinolone', '头孢', '甲硝唑', '克拉霉素', '红霉素' ], title: '华法林 + 抗菌药：INR 波动', detail: '多种抗菌药抑制华法林代谢或影响维生素 K 合成，导致 INR 升高、出血风险增加。', advice: '抗菌药用期间及停药后 1 周内增加 INR 监测频次。' }, { id: 'r40', level: 'low', type: '相互作用', a: [ 'levothyroxine', 'cls:thyroid' ], b: [ 'omeprazole', 'cls:ppi' ], title: '左甲状腺素 + 质子泵抑制剂：吸收略降', detail: '长期抑酸可轻度影响左甲状腺素吸收，甲减控制可能变差。', advice: '同服时定期复查甲功，必要时调整优甲乐剂量。' }, { id: 'r41', level: 'medium', type: '服用间隔', a: [ 'levothyroxine', 'cls:thyroid' ], b: [ 'ferrous', 'cls:iron', '铁剂' ], title: '左甲状腺素 + 铁剂：吸收明显下降', detail: '铁离子与左甲状腺素结合，显著降低其吸收，导致甲减控制不佳。', advice: '两类药物应间隔 4 小时以上服用。' }, { id: 'r42', level: 'medium', type: '相互作用', a: [ 'omeprazole', 'cls:ppi' ], b: [ 'clopidogrel', 'cls:antiplatelet' ], title: '质子泵抑制剂 + 氯吡格雷：抗血小板作用减弱', detail: '奥美拉唑等抑制 CYP2C19，降低氯吡格雷活化，削弱防血栓作用。', advice: '医生常换用泮托拉唑等影响较小的品种；请咨询后调整，勿自行换药。' }, { id: 'r43', level: 'high', type: '相互作用', a: [ 'nitroglycerin', 'isosorbide', 'cls:nitrate' ], b: [ '坦索罗辛', '特拉唑嗪', 'α受体阻滞剂', '哌唑嗪' ], title: '硝酸酯类 + α受体阻滞剂：严重低血压', detail: '两类药均可显著扩张血管降低血压，同服可致晕厥甚至休克。', advice: '避免同服；如已同服请尽快联系医生调整，体位变换时务必缓慢。' }, { id: 'r44', level: 'medium', type: '食物', a: [ 'paracetamol', 'cls:analgesic' ], b: [ '酒精', '白酒', '酒' ], title: '对乙酰氨基酚 + 饮酒：肝损伤风险', detail: '酒精与对乙酰氨基酚均经肝脏代谢，同服增加肝损伤风险。', advice: '服药期间不要饮酒；长期饮酒者每日总量需减半并咨询医生。' }, { id: 'r45', level: 'low', type: '食物', a: [ 'ferrous', 'cls:iron', '铁剂' ], b: [ '茶', '浓茶', '茶叶', '咖啡' ], title: '铁剂 + 浓茶/咖啡：吸收下降', detail: '茶和咖啡中的鞣酸、多酚与铁结合，使铁吸收明显下降。', advice: '铁剂与茶咖啡间隔 2 小时以上；可与维生素 C 同服促进吸收。' }, { id: 'r46', level: 'low', type: '食物', a: [ 'levofloxacin', 'cls:quinolone', '四环素', '阿莫西林' ], b: [ '牛奶', '奶粉', '酸奶', '奶酪' ], title: '抗生素 + 牛奶：吸收受影响', detail: '牛奶中的钙与喹诺酮、四环素类结合，使抗菌药吸收下降、疗效打折。', advice: '用温白开水送服抗生素；与牛奶间隔 2 小时以上。' }, { id: 'r47', level: 'low', type: '食物', a: [ 'amlodipine', 'cls:ccb', 'simvastatin', 'cls:statin' ], b: [ '西柚', '柚子汁', '葡萄柚' ], title: '西柚汁 + 地平类/他汀：浓度升高', detail: '西柚抑制 CYP3A4，使地平类与他汀类血药浓度升高，增加低血压或肌病风险。', advice: '服药期间避免大量饮用西柚汁，每日不超过一小杯。' }, { id: 'r48', level: 'medium', type: '中药保健品', a: [ 'benazepril', 'cls:acei', 'valsartan', 'irbesartan', 'cls:arb', 'hydrochlorothiazide', 'furosemide', 'cls:diuretic' ], b: [ '甘草', '甘草片', '复方甘草片' ], title: '降压/利尿药 + 甘草：血压升高、血钾降低', detail: '甘草有假性醛固酮作用，可升高血压、降低血钾，拮抗降压药与利尿剂效果。', advice: '长期服降压药的老人应避免自行服用甘草及含甘草的制剂。' }, { id: 'r49', level: 'low', type: '重复用药', a: [ 'omeprazole', 'cls:ppi' ], b: [ 'omeprazole', 'cls:ppi' ], title: '两种抑酸药同服：收益有限', detail: '同时服用两种质子泵抑制剂并不能增强疗效，反而增加骨折、低镁等长期风险。', advice: '保留医生处方的一种即可，其余交家属统一收纳。' }, { id: 'r50', level: 'medium', type: '重复用药', a: [ 'valsartan', 'irbesartan', 'cls:arb' ], b: [ 'valsartan', 'irbesartan', 'cls:arb' ], title: '两种沙坦类同服：重复用药', detail: '两种 ARB 同服属重复用药，增加高钾与肾损伤风险，不增强疗效。', advice: '核对药盒通用名，保留一种，其余交回药房。' }, { id: 'r51', level: 'high', type: '相互作用', a: [ 'diazepam', 'cls:benzo', '艾司唑仑' ], b: [ '曲马多', '吗啡', '可待因', '阿片类' ], title: '镇静催眠药 + 阿片类：呼吸抑制风险', detail: '中枢抑制叠加可致过度镇静与呼吸抑制，老年人风险尤其高。', advice: '避免同服；如因镇痛必须使用，应在医生指导下减量并密切观察。' }, { id: 'r52', level: 'low', type: '服用时间', a: [ 'ferrous', 'cls:iron', '铁剂' ], b: [ 'morning' ], title: '铁剂建议晨起空腹服用', detail: '空腹时铁吸收最好；胃肠敏感者可餐后 2 小时服用，疗效略降但可接受。', advice: '与茶、咖啡、钙片间隔 2 小时以上。' }, { id: 'r53', level: 'low', type: '服用时间', a: [ 'antacid', 'cls:antacid' ], b: [ 'morning', 'noon', 'evening' ], title: '抗酸药应在餐后嚼服', detail: '餐后 1-2 小时胃酸分泌高峰时嚼服效果最好；空腹服用作用时间短。', advice: '改为餐后或睡前嚼服，并与其他药间隔 1-2 小时。' }, { id: 'r54', level: 'medium', type: '中药保健品', a: [ 'metformin', 'glibenclamide', 'glimepiride', 'cls:sulfonylurea', 'insulin', 'cls:insulin' ], b: [ '圣约翰草', '贯叶连翘' ], title: '降糖药 + 圣约翰草：药效受影响', detail: '圣约翰草诱导肝药酶，可降低多种药物浓度，并影响血糖控制。', advice: '同服前咨询医生；正在服用降糖药者不建议自行加用。' } ]);
+
+/* Beers 标准：老年人潜在不适当用药清单（9 组） */
+EMC.BEERS = [ { tokens: [ 'ibuprofen', 'cls:nsaid', '吲哚美辛', '双氯芬酸', '萘普生' ], level: 'high', reason: '非甾体抗炎药显著增加老年人消化道出血、肾功能损害与血压失控风险（Beers 标准避免使用）。', advice: '止痛首选对乙酰氨基酚；确需使用应由医生评估并加用胃黏膜保护剂。' }, { tokens: [ 'diazepam', 'cls:benzo', '艾司唑仑', '唑吡坦' ], level: 'high', reason: '苯二氮䓬类增加老年人跌倒、骨折与认知功能下降风险（Beers 标准避免使用）。', advice: '优先睡眠卫生指导；确需用药应短期、小剂量并在医生指导下使用。' }, { tokens: [ 'chlorphenamine', 'cls:anticholinergic', '苯海拉明', '异丙嗪' ], level: 'high', reason: '第一代抗组胺药抗胆碱作用强，可致意识混乱、便秘、尿潴留与跌倒（Beers 标准避免使用）。', advice: '更换为氯雷他定等第二代抗组胺药，或在医生指导下使用。' }, { tokens: [ 'glibenclamide', 'glimepiride', 'cls:sulfonylurea' ], level: 'medium', reason: '磺脲类降糖药在老年人中易致严重、持久的低血糖（Beers 标准避免长效制剂）。', advice: '请医生评估换用低血糖风险更低的降糖方案。' }, { tokens: [ 'metoclopramide', 'cls:antiemetic' ], level: 'high', reason: '甲氧氯普胺易致锥体外系反应与迟发性运动障碍（Beers 标准避免，胃轻瘫除外）。', advice: '建议更换更安全的止吐/促动力方案，务必咨询医生。' }, { tokens: [ 'digoxin', 'cls:cardiac' ], level: 'medium', reason: '地高辛治疗窗窄，老年人肾功能下降时易蓄积中毒；每日超过 0.125mg 风险更高（Beers 标准避免）。', advice: '定期监测血药浓度、电解质与肾功能；出现恶心、视物异常及时就诊。' }, { tokens: [ 'nifedipine' ], level: 'medium', reason: '硝苯地平即释制剂可致血压骤降与心肌缺血（Beers 标准避免即释剂型）。', advice: '如为即释片，请咨询医生换用缓释/控释剂型。' }, { tokens: [ 'amiodarone', 'cls:antiarrhythmic' ], level: 'medium', reason: '胺碘酮长期使用毒性较高（肺、甲状腺、心脏传导），Beers 标准建议避免（房颤/室性心律失常除外）。', advice: '由心内科医生评估后使用，定期复查甲功、胸片与心电图。' }, { tokens: [ 'hydrochlorothiazide', 'furosemide', 'cls:diuretic' ], level: 'low', reason: '利尿剂在老年人中易致电解质紊乱、体位性低血压与尿失禁，需加强监测。', advice: '定期复查电解质；起身遵循"三个半分钟"；夜间服药增加跌倒风险。' } ];
+
+/* 食物 / 中药 / 保健品词表（只参与风险筛查配对，不进用药清单） */
+EMC.FOOD_ITEMS = [ { id: 'food_grapefruit', name: '西柚', alias: [ '柚子汁', '葡萄柚', '西柚汁' ], cat: '食物', isFood: true }, { id: 'food_alcohol', name: '酒精', alias: [ '白酒', '酒', '饮酒' ], cat: '食物', isFood: true }, { id: 'food_tea', name: '浓茶', alias: [ '茶', '茶叶', '咖啡' ], cat: '食物', isFood: true }, { id: 'food_milk', name: '牛奶', alias: [ '奶粉', '酸奶', '奶酪' ], cat: '食物', isFood: true }, { id: 'food_licorice', name: '甘草', alias: [ '甘草片', '复方甘草片' ], cat: '中药', isFood: true }, { id: 'food_stjohnswort', name: '圣约翰草', alias: [ '贯叶连翘' ], cat: '中药', isFood: true } ];
+;
 
 /* ---------- 4. 老年人生理特点提示（Beers 类简化规则） ---------- */
 EMC.ELDER_TIPS = [
@@ -6016,14 +6033,51 @@ EMC.Engine = (function () {
     }
     return null;
   }
-  /* 药品 tokens：id、别名、cls:类别、cat:分类 */
+  /* v46：食物 / 中药词表查询（与药物库分离——食物不是持续服用的药，
+   * 不进用药清单，只在「新药冲突自查」与风险筛查配对时临时参与） */
+  function foodOf(id) {
+    var L = EMC.FOOD_ITEMS || [];
+    for (var i = 0; i < L.length; i++) { if (L[i].id === id) return L[i]; }
+    return null;
+  }
+  function foodByName(text) {
+    var n = String(text || '').trim();
+    if (!n) return null;
+    var L = EMC.FOOD_ITEMS || [], i, j;
+    /* 一级：名称 / 别名精确匹配 */
+    for (i = 0; i < L.length; i++) {
+      if (L[i].name === n) return L[i];
+      for (j = 0; j < (L[i].alias || []).length; j++) { if (L[i].alias[j] === n) return L[i]; }
+    }
+    /* 二级：互相包含（如"葡萄柚"命中"西柚"的别名"柚子汁"？——按词表别名表覆盖） */
+    for (i = 0; i < L.length; i++) {
+      var all = [L[i].name].concat(L[i].alias || []);
+      for (j = 0; j < all.length; j++) {
+        if (all[j].indexOf(n) >= 0 || (n.length >= 2 && n.indexOf(all[j]) >= 0)) return L[i];
+      }
+    }
+    return null;
+  }
+  /* 药品 tokens：id、名称、别名、cls:类别、cat:分类
+   * v46：cls / cat 为空时不再产出 'cls:undefined' 这类脏 token（对齐小程序版） */
   function tokens(d) {
-    var t = [d.id, d.name].concat(d.alias || [], ['cls:' + d.cls, 'cat:' + d.cat]);
+    var t = [d.id, d.name].concat(d.alias || []);
+    if (d.cls) t.push('cls:' + d.cls);
+    if (d.cat) t.push('cat:' + d.cat);
     return t;
   }
   function matchToken(ruleList, sideTokenList) {
     for (var i = 0; i < ruleList.length; i++) {
-      if (sideTokenList.indexOf(ruleList[i]) >= 0) return true;
+      var nd = ruleList[i];
+      if (sideTokenList.indexOf(nd) >= 0) return true;
+      /* v46：对齐小程序版——≥3 字的名称类 token 支持子串匹配，
+       * 使"硫酸氢氯吡格雷片"这类带剂型的长药名也能命中"氯吡格雷"规则。
+       * cls:/cat: 类 token 只做精确匹配，绝不子串（避免 cls:statin 误吞 cls:statinPlus）。 */
+      if (nd.length >= 3 && nd.indexOf('cls:') !== 0 && nd.indexOf('cat:') !== 0) {
+        for (var j = 0; j < sideTokenList.length; j++) {
+          if (sideTokenList[j] && sideTokenList[j].indexOf(nd) >= 0) return true;
+        }
+      }
     }
     return false;
   }
@@ -6304,7 +6358,9 @@ EMC.Engine = (function () {
     if (_screenCache.key === fp && _screenCache.val) return _screenCache.val;
 
     var findings = [];
-    var list = (meds || []).map(function (m) { return { m: m, d: drugOf(m.mid) }; }).filter(function (x) { return x.d; });
+    /* v46：药品查不到时再查食物/中药词表——「新药冲突自查」里输入的
+     * 西柚 / 酒精 / 甘草等以虚拟条目参与配对，9 条食物与中药规则才能命中 */
+    var list = (meds || []).map(function (m) { return { m: m, d: drugOf(m.mid) || foodOf(m.mid) }; }).filter(function (x) { return x.d; });
 
     // (a) 老年慎用药物
     list.forEach(function (x) {
@@ -6315,6 +6371,34 @@ EMC.Engine = (function () {
           detail: x.d.elderCaution.reason, advice: x.d.elderCaution.advice, drugs: [x.d.name]
         });
       }
+    });
+
+    /* (a2) Beers 老年潜在不适当用药清单（v46 新增，与小程序版同源）。
+     * 同药已有老年慎用发现时不重复刷屏：Beers 级别更严重才升级覆盖，
+     * 避免 high 级别的 Beers 提示被 medium 级别的自带慎用吞掉（小程序实测教训）。 */
+    var _rank = { high: 0, medium: 1, mid: 1, low: 2 };
+    function _rk(lv) { return _rank[lv] === undefined ? 3 : _rank[lv]; }
+    list.forEach(function (x) {
+      (EMC.BEERS || []).forEach(function (b) {
+        if (!matchToken(b.tokens, tokens(x.d))) return;
+        var own = findings.filter(function (f) {
+          return f.type === '老年慎用' && f.drugs.indexOf(x.d.name) >= 0;
+        })[0];
+        if (!own) {
+          findings.push({
+            level: b.level, type: '老年慎用',
+            title: x.d.name + '：老年人潜在不适当用药（Beers）',
+            detail: b.reason, advice: b.advice, drugs: [x.d.name]
+          });
+          return;
+        }
+        if (_rk(b.level) < _rk(own.level)) {
+          own.level = b.level;
+          own.title = x.d.name + '：老年人潜在不适当用药（Beers）';
+          own.detail = b.reason;
+          own.advice = b.advice;
+        }
+      });
     });
 
     // (b) 相互作用 / 重复用药 / 服用时间
@@ -6368,14 +6452,16 @@ EMC.Engine = (function () {
       }
     });
 
-    // (d) 多重用药
-    if (list.length >= 5) {
+    // (d) 多重用药（v46：只数真正的药品——自查时临时参与配对的食物/中药不计入种数，
+    // 否则补一个"西柚"就可能把 4 种药误报成多重用药）
+    var drugList = list.filter(function (x) { return !x.d.isFood; });
+    if (drugList.length >= 5) {
       findings.push({
         level: 'medium', type: '多重用药',
-        title: '同时服用 ' + list.length + ' 种药物，属于多重用药',
+        title: '同时服用 ' + drugList.length + ' 种药物，属于多重用药',
         detail: '同时服用 5 种及以上药物时，药物相互作用与不良反应风险显著上升，也是老年患者再入院的重要诱因。',
         advice: '建议每 6 个月做一次用药重整：携带全部药盒（含保健品）请社区医生或药师梳理，评估是否有可停用或合并的药物。',
-        drugs: list.map(function (x) { return x.d.name; })
+        drugs: drugList.map(function (x) { return x.d.name; })
       });
     }
 
@@ -6400,18 +6486,24 @@ EMC.Engine = (function () {
    */
   function screenAdd(currentMeds, newMid) {
     var list = (currentMeds || []).slice();
-    var d = drugOf(newMid);
+    /* v46：食物 / 中药（西柚、酒精、甘草等）也支持自查——foodOf 兜底 */
+    var d = drugOf(newMid) || foodOf(newMid);
     if (!d) {
       return { level: '未见明显风险', findings: [], count: 0, high: 0, medium: 0, drug: null, exists: false, added: false };
     }
     var exists = list.some(function (m) { return m.mid === newMid; });
-    // 临时用药：采用药品推荐时段（无推荐则默认早晨），不写入用户档案
+    // 临时用药：采用药品推荐时段（无推荐则默认早晨），不写入用户档案；食物无推荐时段
     var temp = {
       mid: newMid,
       slots: (d.best && d.best.length) ? d.best.slice() : ['morning'],
       note: ''
     };
-    var res = screen(list.concat([temp]));
+    /* v46：自查「已在清单里」的药时，先把清单里的同 mid 条目替换为临时条目再筛查。
+     * 原来直接 concat，同一药在 list 里出现两份——(a) 老年慎用段会对它双份 push
+     * （实测自查布洛芬出两条同文案慎用提示）。
+     * exists=true 走"替换视角"：药还是那一份，只是按推荐时段重评一遍。 */
+    var base = exists ? list.filter(function (m) { return m.mid !== newMid; }) : list;
+    var res = screen(base.concat([temp]));
     // 仅保留涉及新药的 findings；"多重用药"只在因本次新增才触发时计入
     var hits = res.findings.filter(function (f) {
       if (!f.drugs || f.drugs.indexOf(d.name) < 0) return false;
@@ -6423,7 +6515,7 @@ EMC.Engine = (function () {
     var level = high ? '高风险' : (med ? '中风险' : (hits.length ? '低风险' : '未见明显风险'));
     return {
       level: level, findings: hits, count: hits.length, high: high, medium: med,
-      drug: { id: d.id, name: d.name, cat: d.cat, dose: d.dose },
+      drug: { id: d.id, name: d.name, cat: d.cat, dose: d.dose || '' },
       exists: exists, added: true
     };
   }
@@ -7760,7 +7852,7 @@ EMC.Engine = (function () {
     localChat: localChat, llmStatus: llmStatus,
     /* v28：统筹能力对外暴露，供主动关怀/家属端直接调用 */
     orchestrate: agentOrchestrate, lowMedsIn: lowMedsIn,
-    drugOf: drugOf, drugByName: drugByName, fmtDate: fmtDate, levelName: levelName, nextDose: nextDose,
+    drugOf: drugOf, drugByName: drugByName, foodOf: foodOf, foodByName: foodByName, fmtDate: fmtDate, levelName: levelName, nextDose: nextDose,
     medUsage: medUsage, nextDoseFull: nextDoseFull, medKnowledge: medKnowledge,
     bpStatus: bpStatus, gluStatus: gluStatus, healthTrend: healthTrend,
     resolveEntity: resolveEntity, symptomSelfCheck: symptomSelfCheck,
@@ -14590,9 +14682,9 @@ EMC.Care = (function () {
     box.innerHTML =
       '<div class="card"><div class="card-title">🔎 新药冲突自查 <span class="tag">输入药名即可</span></div>' +
       '<div class="sc-row">' +
-      '<input id="scInput" type="text" placeholder="如：布洛芬 / 阿司匹林 / 钙片" aria-label="输入待自查的药品名称">' +
+      '<input id="scInput" type="text" placeholder="如：布洛芬 / 阿司匹林 / 西柚 / 酒精 / 浓茶" aria-label="输入待自查的药品或食物名称">' +
       '<button class="btn orange sm" id="scBtn" style="width:auto">自查</button></div>' +
-      '<div class="muted small" style="margin-top:6px">医生新开一种药、或您想自己加药时，先在这里查一下和现有用药有没有冲突。</div>' +
+      '<div class="muted small" style="margin-top:6px">医生新开一种药、想自己加药，或吃了某种食物拿不准时，先在这里查一下和现有用药有没有冲突。<b>支持食物与中药：西柚 / 酒精 / 浓茶 / 牛奶 / 甘草 / 圣约翰草。</b></div>' +
       '<div id="scResult" class="sc-result"></div></div>';
     if (keep && $id('scInput')) $id('scInput').value = keep;
     if ($id('scBtn')) $id('scBtn').addEventListener('click', runSelfCheck);
@@ -14605,14 +14697,17 @@ EMC.Care = (function () {
     if (!out) return;
     var name = ($id('scInput') ? $id('scInput').value : '').trim();
     if (!name) {
-      selfCheckHtml = '<div class="sc-card sc-warn">请先输入药名，例如「布洛芬」。</div>';
+      selfCheckHtml = '<div class="sc-card sc-warn">请先输入药名或食物名，例如「布洛芬」「西柚」。</div>';
       out.innerHTML = selfCheckHtml;
       return;
     }
-    var d = E.drugByName(name);
+    /* v46：先查药品库，再查食物/中药词表——「西柚和我的降压药冲突吗」这类
+     * 食物 × 药物筛查从这里进（规则库 34 条新增里有 7 条食物 + 3 条中药规则） */
+    var d = E.drugByName(name) || E.foodByName(name);
     if (!d) {
       selfCheckHtml = '<div class="sc-card sc-warn">😕 没能识别「' + esc(name) + '」。<br>' +
-        '请试试药品通用名或常用别名（如"布洛芬""阿司匹林""钙片""优甲乐"），' +
+        '请试试药品通用名、常用别名（如"布洛芬""阿司匹林""钙片""优甲乐"），' +
+        '或常见食物 / 中药（如"西柚""酒精""浓茶""牛奶""甘草""圣约翰草"），' +
         '也可到「用药管理」按药名搜索添加。</div>';
       out.innerHTML = selfCheckHtml;
       return;
@@ -14637,7 +14732,7 @@ EMC.Care = (function () {
     }).join('');
     selfCheckHtml = '<div class="sc-card sc-' + tone + '">' +
       '<div class="sc-head">' + head + '</div>' +
-      '<div class="sc-drug">查询药品：<b>' + esc(d.name) + '</b>（' + esc(d.cat) + ' · ' + esc(d.dose) + '）' +
+      '<div class="sc-drug">查询：<b>' + esc(d.name) + '</b>（' + esc(d.cat || '') + (d.dose ? ' · ' + esc(d.dose) : '') + '）' +
       (r.exists ? ' <span class="demo-badge">已在您的用药清单中</span>' : '') + '</div>' +
       items +
       '<div class="muted small" style="margin-top:8px">自查结果来自规则库，仅供与医生 / 药师沟通参考，不能替代处方。</div></div>';
