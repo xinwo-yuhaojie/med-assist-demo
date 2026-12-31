@@ -747,7 +747,7 @@
           var c = document.createElement('div');
           c.className = 'card';
           c.id = 'kbNotifyCard';
-          c.innerHTML = '<div class="card-title">🔔 提醒设置 <span class="tag">漏服自动通知</span></div>' +
+          c.innerHTML = '<div class="card-title"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-bell" xlink:href="#ic-bell"/></svg> 提醒设置 <span class="tag">漏服自动通知</span></div>' +
             '<div class="muted small" style="margin-bottom:8px">填好后，<b>老人到点没吃药、超时未确认，就会自动推到你和家属的微信</b>（每 5 分钟自动检查一次）。<b>不需要老人打开网站、不需要老人有手机</b>——按用药档案里的提醒时刻自动计算。</div>' +
             '<div class="form-row"><label>启用的渠道</label><div style="display:flex;gap:14px;flex-wrap:wrap">' +
             '<label class="switch-row"><input type="checkbox" id="kbChEmail"> 邮箱</label>' +
@@ -1242,7 +1242,7 @@
       w.setAttribute('style', 'position:fixed;inset:0;z-index:2147483002;background:#f3f6f5;display:flex;flex-direction:column');
       w.innerHTML = '<div style="flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;background:linear-gradient(135deg,#24857A,#14524B);color:#fff;font-size:17px;font-weight:800">' +
         '<span>📊 康伴看板</span>' +
-        '<button id="kbBoardClose" style="min-width:80px;min-height:44px;border:0;border-radius:10px;background:#fff;color:#14524B;font-size:16px;font-weight:800;cursor:pointer">✕ 关闭</button></div>' +
+        '<button id="kbBoardClose" style="min-width:80px;min-height:44px;border:0;border-radius:10px;background:#fff;color:#14524B;font-size:16px;font-weight:800;cursor:pointer"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-x" xlink:href="#ic-x"/></svg> 关闭</button></div>' +
         '<iframe src="dashboard.html?emb=1" style="flex:1;width:100%;border:0" title="康伴看板"></iframe>';
       document.body.appendChild(w);
       document.getElementById('kbBoardClose').addEventListener('click', function () {
@@ -3867,6 +3867,24 @@ body.simple-mode #kbCockpit .cp-foot { display: none; }
   .sidebar .sb-s { white-space: nowrap; }
   .mode-pick .simple-toggle { min-height: 104px; }
 }
+/* ==========================================================
+ * v47 图标体系：Lucide 内联 sprite（<use href="#ic-*">）
+ * stroke=currentColor：随主题（明亮/夜间/高对比）与字号自适应；
+ * fill 必须 none——lucide path 默认继承填充，不显式置 none 会变成实心黑块。
+ * ========================================================== */
+.kb-ic {
+  width: 1em; height: 1em;
+  fill: none; stroke: currentColor;
+  stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  vertical-align: -0.12em;
+  flex: 0 0 auto;
+}
+/* 导航图标槽位：tabbar 的 .ic 是 flex 容器（约 28px 高），侧栏 .ic 类似 */
+.tabbar button .ic .kb-ic { width: 1.5em; height: 1.5em; }
+.sidebar .side-nav .ic .kb-ic { width: 1.45em; height: 1.45em; }
+/* 大按钮内的图标与文字间距 */
+.btn .kb-ic, .btn-lg .kb-ic { margin-right: 2px; }
+@media (prefers-reduced-motion: reduce) { .kb-ic { transition: none !important; } }
 </style>
 <script>
   /* 提前应用主题，避免首屏闪烁（FOUC） */
@@ -3880,6 +3898,147 @@ body.simple-mode #kbCockpit .cp-foot { display: none; }
 </head>
 <body class="fs-1">
 
+<!-- v47 图标体系：Lucide 内联 sprite（stroke=currentColor，随主题与字号自适应）。
+     零外部资源（CSP 合规）；角色头像与正文文本中的 emoji 有意保留。 -->
+<svg id="kbIconSprite" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+<symbol id="ic-alert-triangle" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" /></symbol>
+<symbol id="ic-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" /></symbol>
+<symbol id="ic-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7" />
+  <path d="M12 19V5" /></symbol>
+<symbol id="ic-bar-chart-3" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" />
+  <path d="M18 17V9" />
+  <path d="M13 17V5" />
+  <path d="M8 17v-3" /></symbol>
+<symbol id="ic-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0" />
+  <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></symbol>
+<symbol id="ic-book-open" viewBox="0 0 24 24"><path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></symbol>
+<symbol id="ic-bot" viewBox="0 0 24 24"><path d="M12 8V4H8" />
+  <rect width="16" height="12" x="4" y="8" rx="2" />
+  <path d="M2 14h2" />
+  <path d="M20 14h2" />
+  <path d="M15 13v2" />
+  <path d="M9 13v2" /></symbol>
+<symbol id="ic-calendar-days" viewBox="0 0 24 24"><path d="M8 2v3" />
+  <path d="M16 2v3" />
+  <rect x="3" y="3" width="18" height="18" rx="2" />
+  <path d="M3 9h18" />
+  <path d="M8 13h.01" />
+  <path d="M12 13h.01" />
+  <path d="M16 13h.01" />
+  <path d="M8 17h.01" />
+  <path d="M12 17h.01" />
+  <path d="M16 17h.01" /></symbol>
+<symbol id="ic-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+<symbol id="ic-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" /></symbol>
+<symbol id="ic-circle-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" />
+  <path d="m15 9-6 6" />
+  <path d="m9 9 6 6" /></symbol>
+<symbol id="ic-clipboard-list" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+  <path d="M12 11h4" />
+  <path d="M12 16h4" />
+  <path d="M8 11h.01" />
+  <path d="M8 16h.01" /></symbol>
+<symbol id="ic-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" />
+  <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" /></symbol>
+<symbol id="ic-download" viewBox="0 0 24 24"><path d="M12 15V3" />
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <path d="m7 10 5 5 5-5" /></symbol>
+<symbol id="ic-droplets" viewBox="0 0 24 24"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05" />
+  <path d="M12.56 6.6A11 11 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97" /></symbol>
+<symbol id="ic-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" /></symbol>
+<symbol id="ic-handshake" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3" />
+  <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" />
+  <path d="m21 3 1 11h-2" />
+  <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" />
+  <path d="M3 4h8" /></symbol>
+<symbol id="ic-heart-pulse" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" />
+  <path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27" /></symbol>
+<symbol id="ic-help-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" />
+  <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" />
+  <path d="M12 17h.01" /></symbol>
+<symbol id="ic-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+  <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol>
+<symbol id="ic-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+  <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol>
+<symbol id="ic-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+  <path d="M9 18h6" />
+  <path d="M10 22h4" /></symbol>
+<symbol id="ic-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
+  <rect x="2" y="4" width="20" height="16" rx="2" /></symbol>
+<symbol id="ic-megaphone" viewBox="0 0 24 24"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" />
+  <path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14" />
+  <path d="M8 6v8" /></symbol>
+<symbol id="ic-mic" viewBox="0 0 24 24"><path d="M12 19v3" />
+  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+  <rect x="9" y="2" width="6" height="13" rx="3" /></symbol>
+<symbol id="ic-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol>
+<symbol id="ic-phone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+<symbol id="ic-pill" viewBox="0 0 24 24"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7" />
+  <path d="m8.5 8.5 7 7" /></symbol>
+<symbol id="ic-pin" viewBox="0 0 24 24"><path d="M12 17v5" />
+  <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z" /></symbol>
+<symbol id="ic-plus" viewBox="0 0 24 24"><path d="M5 12h14" />
+  <path d="M12 5v14" /></symbol>
+<symbol id="ic-rocket" viewBox="0 0 24 24"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" />
+  <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" />
+  <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /></symbol>
+<symbol id="ic-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></symbol>
+<symbol id="ic-send" viewBox="0 0 24 24"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" />
+  <path d="M20.7 3.3 9.34 14.66" /></symbol>
+<symbol id="ic-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" /></symbol>
+<symbol id="ic-siren" viewBox="0 0 24 24"><path d="M7 18v-6a5 5 0 1 1 10 0v6" />
+  <path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z" />
+  <path d="M21 12h1" />
+  <path d="M18.5 4.5 18 5" />
+  <path d="M2 12h1" />
+  <path d="M12 2v1" />
+  <path d="m4.929 4.929.707.707" />
+  <path d="M12 12v6" /></symbol>
+<symbol id="ic-stethoscope" viewBox="0 0 24 24"><path d="M11 2v2" />
+  <path d="M5 2v2" />
+  <path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1" />
+  <path d="M8 15a6 6 0 0 0 12 0v-3" />
+  <circle cx="20" cy="10" r="2" /></symbol>
+<symbol id="ic-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" /></symbol>
+<symbol id="ic-trending-down" viewBox="0 0 24 24"><path d="M16 17h6v-6" />
+  <path d="m22 17-8.5-8.5-5 5L2 7" /></symbol>
+<symbol id="ic-trending-up" viewBox="0 0 24 24"><path d="M16 7h6v6" />
+  <path d="m22 7-8.5 8.5-5-5L2 17" /></symbol>
+<symbol id="ic-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+  <circle cx="12" cy="7" r="4" /></symbol>
+<symbol id="ic-users" viewBox="0 0 24 24"><path d="M14 22v-1a3 3 0 0 0-3-3H5a3 3 0 0 0-3 3v1" />
+  <path d="M22 16v-1a3 3 0 0 0-3-3h-4" />
+  <circle cx="16" cy="5" r="3" />
+  <circle cx="8" cy="11" r="3" /></symbol>
+<symbol id="ic-volume-2" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" />
+  <path d="M16 9a5 5 0 0 1 0 6" />
+  <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /></symbol>
+<symbol id="ic-x" viewBox="0 0 24 24"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></symbol>
+<symbol id="ic-zap" viewBox="0 0 24 24"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></symbol>
+</svg>
+
 <div class="app" id="app">
   <!-- ============ 左侧导航（≥1024px 桌面显示；手机 / 平板隐藏，用底部导航） ============ -->
   <aside class="sidebar" id="sidebar" aria-label="板块导航">
@@ -3891,14 +4050,14 @@ body.simple-mode #kbCockpit .cp-foot { display: none; }
       </div>
     </div>
     <nav class="side-nav">
-      <button data-tab="home" class="on"><span class="ic">🏠</span>首页</button>
-      <button data-tab="chat"><span class="ic">🤖</span>智能助手</button>
-      <button data-tab="meds"><span class="ic">💊</span>用药管理</button>
-      <button data-tab="bp"><span class="ic">🩸</span>量血压</button>
-      <button data-tab="health"><span class="ic">🩺</span>健康档案</button>
-      <button data-tab="guardian"><span class="ic">👨‍👩‍👧</span>家属守护</button>
-      <button data-tab="risk"><span class="ic">🛡️</span>风险筛查</button>
-      <button data-tab="data"><span class="ic">📊</span>我的数据</button>
+      <button data-tab="home" class="on"><span class="ic"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-home" xlink:href="#ic-home"/></svg></span>首页</button>
+      <button data-tab="chat"><span class="ic"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-bot" xlink:href="#ic-bot"/></svg></span>智能助手</button>
+      <button data-tab="meds"><span class="ic"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-pill" xlink:href="#ic-pill"/></svg></span>用药管理</button>
+      <button data-tab="bp"><span class="ic"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-droplets" xlink:href="#ic-droplets"/></svg></span>量血压</button>
+      <button data-tab="health"><span class="ic"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-stethoscope" xlink:href="#ic-stethoscope"/></svg></span>健康档案</button>
+      <button data-tab="guardian"><span class="ic"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-users" xlink:href="#ic-users"/></svg></span>家属守护</button>
+      <button data-tab="risk"><span class="ic"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-shield-check" xlink:href="#ic-shield-check"/></svg></span>风险筛查</button>
+      <button data-tab="data"><span class="ic"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-bar-chart-3" xlink:href="#ic-bar-chart-3"/></svg></span>我的数据</button>
     </nav>
     <!-- v22 P1-12：低频入口聚合。侧边栏保留全部 7 个 data-tab 项（桌面空间充足、
          历史 QA 依赖其存在），「更多」只承载非板块类低频入口（账号 / 帮助 / 管理者页面）。 -->
@@ -3917,8 +4076,8 @@ body.simple-mode #kbCockpit .cp-foot { display: none; }
     <div class="logo">康伴 · 老年用药智能体<span class="sub">老年慢性病居家用药辅助</span></div>
     <div class="topbar-tools">
       <button class="icon-btn" id="btnFs" title="切换字号" aria-label="切换字号，当前小字">A</button>
-      <button class="icon-btn" id="btnVoice" title="语音播报开关" aria-label="语音播报开关">🔊</button>
-      <button class="icon-btn" id="btnTheme" title="切换显示模式（明亮 / 夜间 / 高对比）" aria-label="切换显示模式">🌗</button>
+      <button class="icon-btn" id="btnVoice" title="语音播报开关" aria-label="语音播报开关"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-volume-2" xlink:href="#ic-volume-2"/></svg></button>
+      <button class="icon-btn" id="btnTheme" title="切换显示模式（明亮 / 夜间 / 高对比）" aria-label="切换显示模式"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-moon" xlink:href="#ic-moon"/></svg></button>
       <!-- v21 P2-5：极简模式的「退出」入口。
            只在极简态出现（与顶栏「进入」入口互斥），并显式加高对比描边+加重文字，
            确保老人在任何页面都能一键退回完整界面，不会被困住。
@@ -3941,7 +4100,7 @@ body.simple-mode #kbCockpit .cp-foot { display: none; }
   <div class="overview-card" id="overviewCard"></div>
 
   <!-- 语音播报状态条（默认隐藏，由 app.js 控制） -->
-  <div class="voice-state" id="voiceState">🔊 正在为您播报…<button id="btnStopSpeak" title="停止朗读">■ 停止</button></div>
+  <div class="voice-state" id="voiceState"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-volume-2" xlink:href="#ic-volume-2"/></svg> 正在为您播报…<button id="btnStopSpeak" title="停止朗读">■ 停止</button></div>
 
   <!-- v26：首次使用向导（第一次打开时主动带路；⚡面板与用户中心也可再次打开） -->
   <div id="kbWiz" class="wiz-mask" style="display:none" role="dialog" aria-modal="true" aria-label="第一次使用引导">
@@ -3970,28 +4129,28 @@ body.simple-mode #kbCockpit .cp-foot { display: none; }
         </div>
         <!-- 老人模式：今日用药计划（参考图样式：时间+药名+一键已服用） -->
         <div class="card simple-plan">
-          <div class="card-title">📋 今日用药计划 <span class="tag" id="simplePlanCount"></span></div>
+          <div class="card-title"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-clipboard-list" xlink:href="#ic-clipboard-list"/></svg> 今日用药计划 <span class="tag" id="simplePlanCount"></span></div>
           <div id="simplePlan"></div>
           <div class="simple-plan-btns">
-            <button class="simple-manage" id="simpleManage">💊 用药管理<span class="s-sub">今日清单 · 打卡 · 余药</span></button>
-            <button class="simple-addmed" id="simpleAddMed">＋ 添加药品<span class="s-sub">新开的药扫一下或填上</span></button>
+            <button class="simple-manage" id="simpleManage"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-pill" xlink:href="#ic-pill"/></svg> 用药管理<span class="s-sub">今日清单 · 打卡 · 余药</span></button>
+            <button class="simple-addmed" id="simpleAddMed"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-plus" xlink:href="#ic-plus"/></svg> 添加药品<span class="s-sub">新开的药扫一下或填上</span></button>
           </div>
         </div>
         <div class="simple-grid">
           <button class="simple-btn" id="simpleMed">
-            <span class="s-ic" aria-hidden="true">💊</span>
+            <span class="s-ic" aria-hidden="true"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-pill" xlink:href="#ic-pill"/></svg></span>
             <span class="s-tx">今天吃什么药<span class="s-sub">点一下，我念给您听</span></span>
           </button>
           <button class="simple-btn s-ghost" id="simpleBp">
-            <span class="s-ic" aria-hidden="true">🩸</span>
+            <span class="s-ic" aria-hidden="true"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-droplets" xlink:href="#ic-droplets"/></svg></span>
             <span class="s-tx">量血压<span class="s-sub">记一个数，看看高不高</span></span>
           </button>
           <button class="simple-btn s-orange" id="simpleSos">
-            <span class="s-ic" aria-hidden="true">🆘</span>
+            <span class="s-ic" aria-hidden="true"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-siren" xlink:href="#ic-siren"/></svg></span>
             <span class="s-tx">求助<span class="s-sub">不舒服，立刻通知家人</span></span>
           </button>
           <button class="simple-btn sg-manage" data-simple-act="med" aria-label="用药管理，今日清单打卡余药">
-            <span class="s-ic" aria-hidden="true">💊</span>
+            <span class="s-ic" aria-hidden="true"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-pill" xlink:href="#ic-pill"/></svg></span>
             <span class="s-tx">用药管理<span class="s-sub">今日清单 · 打卡 · 余药</span></span>
           </button>
         </div>
@@ -4008,12 +4167,12 @@ body.simple-mode #kbCockpit .cp-foot { display: none; }
       <!-- 家属模式专属：监督概览（默认隐藏，body.family-mode 显示） -->
       <div class="family-only">
         <div class="card">
-          <div class="card-title">👨‍👩‍👧 家属监督概览 <span class="tag">实时数据</span></div>
+          <div class="card-title"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-users" xlink:href="#ic-users"/></svg> 家属监督概览 <span class="tag">实时数据</span></div>
           <div id="famOverview"></div>
           <div class="fam-btns">
             <button class="btn" id="famGoData">查看全部数据</button>
             <button class="btn gray" id="famGoGuardian">通知与家属设置</button>
-            <button class="btn orange" id="famWeekly">📤 发本周小结给家属</button>
+            <button class="btn orange" id="famWeekly"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-download" xlink:href="#ic-download"/></svg> 发本周小结给家属</button>
             <button class="btn gray" id="famGoSimple">👴 切到老人模式</button>
           </div>
         </div>
@@ -4036,12 +4195,12 @@ body.simple-mode #kbCockpit .cp-foot { display: none; }
 
       <!-- v24：智能体驾驶舱（实时监测各板块数据 + 跨模块综合研判） -->
       <div class="card cockpit" id="kbCockpit">
-        <div class="card-title">🚀 智能体驾驶舱 <span class="tag" id="cockpitClock">实时</span></div>
+        <div class="card-title"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-rocket" xlink:href="#ic-rocket"/></svg> 智能体驾驶舱 <span class="tag" id="cockpitClock">实时</span></div>
         <div class="cp-kpis" id="cpKpis"></div>
         <div class="cp-insights" id="cpInsights"></div>
         <div class="cp-foot">
-          <button class="btn orange sm" id="cpAsk">🤖 让智能体帮我分析</button>
-          <button class="btn ghost sm" id="cpGoData">📊 看全部数据</button>
+          <button class="btn orange sm" id="cpAsk"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-bot" xlink:href="#ic-bot"/></svg> 让智能体帮我分析</button>
+          <button class="btn ghost sm" id="cpGoData"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-bar-chart-3" xlink:href="#ic-bar-chart-3"/></svg> 看全部数据</button>
         </div>
       </div>
 
@@ -4057,23 +4216,23 @@ body.simple-mode #kbCockpit .cp-foot { display: none; }
       </div>
 
       <div class="card">
-        <div class="card-title">📌 今日概览</div>
+        <div class="card-title"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-pin" xlink:href="#ic-pin"/></svg> 今日概览</div>
         <div class="home-ov" id="homeOverview"></div>
       </div>
 
       <div class="card card-entries">
-        <div class="card-title">🧭 全部功能</div>
+        <div class="card-title"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-compass" xlink:href="#ic-compass"/></svg> 全部功能</div>
         <div class="home-grid" id="homeEntries"></div>
       </div>
 
       <div class="card quick-card">
-        <div class="card-title">⚡ 快捷操作</div>
+        <div class="card-title"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-zap" xlink:href="#ic-zap"/></svg> 快捷操作</div>
         <div class="quick-row">
-          <button class="btn" id="homeQuickBp">🩸 记血压</button>
+          <button class="btn" id="homeQuickBp"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-droplets" xlink:href="#ic-droplets"/></svg> 记血压</button>
           <button class="btn ghost" id="homeQuickGlu">🍬 记血糖</button>
-          <button class="btn ghost" id="homeQuickMed">＋ 加药品</button>
-          <button class="btn" id="homeQuickCheckin">✅ 去打卡</button>
-          <button class="btn orange" id="homeQuickSos">🆘 紧急求助</button>
+          <button class="btn ghost" id="homeQuickMed"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-plus" xlink:href="#ic-plus"/></svg> 加药品</button>
+          <button class="btn" id="homeQuickCheckin"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-circle-check" xlink:href="#ic-circle-check"/></svg> 去打卡</button>
+          <button class="btn orange" id="homeQuickSos"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-siren" xlink:href="#ic-siren"/></svg> 紧急求助</button>
         </div>
       </div>
     </section>
@@ -4093,7 +4252,7 @@ body.simple-mode #kbCockpit .cp-foot { display: none; }
       </div>
 
       <div class="card" style="padding:10px 12px">
-        <div class="card-title" style="margin-bottom:4px">🤖 用药智能体 <span class="tag">语音 / 文字都能用</span></div>
+        <div class="card-title" style="margin-bottom:4px"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-bot" xlink:href="#ic-bot"/></svg> 用药智能体 <span class="tag">语音 / 文字都能用</span></div>
         <div class="muted small">已接入子智能体：用药提醒、慢病知识答疑、用药风险筛查、健康档案、余药管理、周报生成、紧急求助。</div>
       </div>
       <div id="symptomCard"></div>
@@ -4110,8 +4269,8 @@ body.simple-mode #kbCockpit .cp-foot { display: none; }
       <div class="composer" id="composer">
         <div class="mic-wave" id="micWave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
         <input id="chatInput" type="text" enterkeyhint="send" placeholder="说出您的问题，例如：这两种药能一起吃吗" aria-label="输入您的问题">
-        <button class="mic" id="btnMic" title="点按说话" aria-label="点按说话，开始语音提问">🎤</button>
-        <button class="send" id="btnSend" title="发送" aria-label="发送问题">➤</button>
+        <button class="mic" id="btnMic" title="点按说话" aria-label="点按说话，开始语音提问"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-mic" xlink:href="#ic-mic"/></svg></button>
+        <button class="send" id="btnSend" title="发送" aria-label="发送问题"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-send" xlink:href="#ic-send"/></svg></button>
       </div>
       <div class="asr-tip" id="asrTip"></div>
       <div class="card" id="chatHistoryCard" style="margin-top:10px">
@@ -4135,7 +4294,7 @@ body.simple-mode #kbCockpit .cp-foot { display: none; }
 
       <!-- ===== v13 P2：我的慢病档案 ===== -->
       <div class="card">
-        <div class="card-title">🩺 我的慢病 <span class="tag" id="chronicCount">未选择</span></div>
+        <div class="card-title"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-stethoscope" xlink:href="#ic-stethoscope"/></svg> 我的慢病 <span class="tag" id="chronicCount">未选择</span></div>
         <div class="muted small" style="margin-bottom:10px">
           勾选您确诊的慢病，我会按病种给您分组展示用药和注意事项。
         </div>
@@ -4153,14 +4312,14 @@ body.simple-mode #kbCockpit .cp-foot { display: none; }
       </div>
 
       <div class="card">
-        <div class="card-title">💊 药品档案 <span class="tag" id="medCount">0 种</span></div>
+        <div class="card-title"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-pill" xlink:href="#ic-pill"/></svg> 药品档案 <span class="tag" id="medCount">0 种</span></div>
         <div id="medArchive"></div>
-        <button class="btn" id="btnAddMed" style="margin-top:12px">＋ 添加药品</button>
+        <button class="btn" id="btnAddMed" style="margin-top:12px"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-plus" xlink:href="#ic-plus"/></svg> 添加药品</button>
 
         <!-- ===== v13 P1：药盒 / 处方导入 ===== -->
         <div class="import-bar">
           <button class="btn orange" id="btnImportPhoto">📷 拍照导入药盒 / 处方</button>
-          <button class="btn ghost" id="btnImportPaste">📋 粘贴处方文字导入</button>
+          <button class="btn ghost" id="btnImportPaste"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-clipboard-list" xlink:href="#ic-clipboard-list"/></svg> 粘贴处方文字导入</button>
           <input type="file" id="medPhotoInput" accept="image/*" capture="environment" style="display:none">
         </div>
         <div class="muted small" id="importHint">拍下药盒或处方单，我帮您读出药名和吃法，您核对后再保存。</div>
@@ -4186,12 +4345,12 @@ body.simple-mode #kbCockpit .cp-foot { display: none; }
         </div>
 
         <div id="importPanel" style="display:none;margin-top:12px;border-top:2px dashed var(--line);padding-top:12px">
-          <div class="card-title" style="margin-bottom:6px">🔍 识别结果（请核对后再保存）</div>
+          <div class="card-title" style="margin-bottom:6px"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-search" xlink:href="#ic-search"/></svg> 识别结果（请核对后再保存）</div>
           <div class="muted small" id="importMeta"></div>
           <div id="importPreview" class="import-preview"></div>
           <div id="importList"></div>
           <div class="btn-row">
-            <button class="btn" id="btnImportSave">✅ 确认写入用药方案</button>
+            <button class="btn" id="btnImportSave"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-circle-check" xlink:href="#ic-circle-check"/></svg> 确认写入用药方案</button>
             <button class="btn gray" id="btnImportCancel">取消</button>
           </div>
         </div>
@@ -4201,7 +4360,7 @@ body.simple-mode #kbCockpit .cp-foot { display: none; }
             <label>① 搜索药品（支持药名、别名、用途）　🎤 也可以直接说</label>
             <div class="search-row">
               <input id="medSearch" type="text" placeholder="如：降压 / 降糖 / 阿司匹林 / 补钙">
-              <button class="btn gray sm mic-btn" id="btnMedVoice" title="说出药名">🎤</button>
+              <button class="btn gray sm mic-btn" id="btnMedVoice" title="说出药名"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-mic" xlink:href="#ic-mic"/></svg></button>
             </div>
             <div class="muted small" id="medVoiceTip"></div>
             <div class="suggest" id="medSuggest" style="margin-top:8px"></div>
@@ -4276,12 +4435,12 @@ body.simple-mode #kbCockpit .cp-foot { display: none; }
       </div>
 
       <div class="card">
-        <div class="card-title">📋 适老化用药建议</div>
+        <div class="card-title"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-clipboard-list" xlink:href="#ic-clipboard-list"/></svg> 适老化用药建议</div>
         <div class="small" id="elderTips"></div>
       </div>
 
       <div class="card">
-        <div class="card-title">📅 用药依从日历 <span class="tag">近 30 天</span></div>
+        <div class="card-title"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-calendar-days" xlink:href="#ic-calendar-days"/></svg> 用药依从日历 <span class="tag">近 30 天</span></div>
         <div id="heatmap"></div>
       </div>
       <div class="card">
@@ -4297,9 +4456,9 @@ body.simple-mode #kbCockpit .cp-foot { display: none; }
     <!-- ============ 健康档案 ============ -->
     <section id="tab-health" style="display:none">
       <div class="card">
-        <div class="card-title">🩺 健康档案 <span class="tag">血压 / 血糖</span></div>
+        <div class="card-title"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-stethoscope" xlink:href="#ic-stethoscope"/></svg> 健康档案 <span class="tag">血压 / 血糖</span></div>
         <div class="seg">
-          <button id="hTypeBp" class="on">🩸 血压</button>
+          <button id="hTypeBp" class="on"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-droplets" xlink:href="#ic-droplets"/></svg> 血压</button>
           <button id="hTypeGlu">🍬 血糖</button>
         </div>
         <div class="form-row" id="bpFields" style="margin-top:12px">
@@ -4324,12 +4483,12 @@ body.simple-mode #kbCockpit .cp-foot { display: none; }
           <label>备注（选填）</label>
           <input id="healthNote" type="text" placeholder="如：刚爬完楼 / 饭前">
         </div>
-        <button class="btn" id="btnSaveHealth">＋ 保存记录</button>
+        <button class="btn" id="btnSaveHealth"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-plus" xlink:href="#ic-plus"/></svg> 保存记录</button>
         <div id="healthMsg" class="small" style="margin-top:8px"></div>
       </div>
 
       <div class="card">
-        <div class="card-title">📈 健康统计</div>
+        <div class="card-title"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-trending-up" xlink:href="#ic-trending-up"/></svg> 健康统计</div>
         <div class="stat-grid" id="healthStats"></div>
       </div>
 
@@ -4339,17 +4498,17 @@ body.simple-mode #kbCockpit .cp-foot { display: none; }
       <div id="healthCharts"></div>
 
       <div class="card">
-        <div class="card-title">📋 记录明细 <span class="tag">异常标红</span></div>
+        <div class="card-title"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-clipboard-list" xlink:href="#ic-clipboard-list"/></svg> 记录明细 <span class="tag">异常标红</span></div>
         <div id="healthList"></div>
       </div>
 
       <div id="weeklyReport"></div>
       <div class="card">
-        <div class="card-title">💊 血压 - 用药关联 <span class="tag">非因果参考</span></div>
+        <div class="card-title"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-pill" xlink:href="#ic-pill"/></svg> 血压 - 用药关联 <span class="tag">非因果参考</span></div>
         <div id="bpAssoc"></div>
       </div>
       <div class="card">
-        <div class="card-title">📉 风险趋势（近 14 天） <span class="tag">每日风险评分</span></div>
+        <div class="card-title"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-trending-down" xlink:href="#ic-trending-down"/></svg> 风险趋势（近 14 天） <span class="tag">每日风险评分</span></div>
         <div id="riskTrend"></div>
       </div>
     </section>
@@ -4358,7 +4517,7 @@ body.simple-mode #kbCockpit .cp-foot { display: none; }
     <section id="tab-bp" style="display:none">
       <!-- 量血压独立页面：只填数保存；历史/趋势/统计全部在「档案」，两处不重复 -->
       <div class="card">
-        <div class="card-title">🩸 量血压</div>
+        <div class="card-title"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-droplets" xlink:href="#ic-droplets"/></svg> 量血压</div>
         <div class="bq-last" id="bpQuickLast">还没有血压记录</div>
         <div class="bq-grid">
           <div class="bq-cell"><label for="qBpSys">收缩压（高）</label><input id="qBpSys" type="text" inputmode="decimal" pattern="[0-9]*" autocomplete="off" aria-label="收缩压" placeholder="如 135"></div>
@@ -4366,15 +4525,15 @@ body.simple-mode #kbCockpit .cp-foot { display: none; }
           <div class="bq-cell"><label for="qBpHr">心率（选填）</label><input id="qBpHr" type="text" inputmode="decimal" pattern="[0-9]*" autocomplete="off" aria-label="心率" placeholder="如 75"></div>
         </div>
         <div id="bpQuickMsg" class="bq-msg"></div>
-        <button class="bq-save" id="bpQuickSave">✅ 保存血压</button>
+        <button class="bq-save" id="bpQuickSave"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-circle-check" xlink:href="#ic-circle-check"/></svg> 保存血压</button>
         <button class="bq-more" id="bpQuickGoHealth">看历史记录与趋势 → 去健康档案</button>
       </div>
     </section>
 
     <section id="tab-guardian" style="display:none">
-      <button class="guard-sos" id="guardSos" aria-label="SOS 求助，不舒服时点这里，立刻通知家人">🆘 SOS 求助<span class="g-sub">不舒服？点这里立刻通知家人</span></button>
+      <button class="guard-sos" id="guardSos" aria-label="SOS 求助，不舒服时点这里，立刻通知家人"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-siren" xlink:href="#ic-siren"/></svg> SOS 求助<span class="g-sub">不舒服？点这里立刻通知家人</span></button>
       <div class="card">
-        <div class="card-title">👨‍👩‍👧 老人信息</div>
+        <div class="card-title"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-users" xlink:href="#ic-users"/></svg> 老人信息</div>
         <div class="grid2">
           <div class="form-row" style="margin-bottom:8px"><label for="profileName">姓名</label><input id="profileName" type="text" autocomplete="name" aria-label="老人姓名" placeholder="如 张桂芳"></div>
           <div class="form-row" style="margin-bottom:8px"><label for="profileAge">年龄</label><input id="profileAge" type="text" inputmode="decimal" pattern="[0-9]*" autocomplete="off" aria-label="年龄" placeholder="如 78"></div>
@@ -4384,26 +4543,26 @@ body.simple-mode #kbCockpit .cp-foot { display: none; }
       </div>
 
       <div class="card">
-        <div class="card-title">📞 紧急联系人 <span class="tag">最多 3 位</span></div>
+        <div class="card-title"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-phone" xlink:href="#ic-phone"/></svg> 紧急联系人 <span class="tag">最多 3 位</span></div>
         <div id="guardianContacts"></div>
         <div class="grid3" style="margin-top:10px">
           <div class="form-row" style="margin-bottom:6px"><label for="contactName">姓名</label><input id="contactName" type="text" autocomplete="off" aria-label="联系人姓名" placeholder="如 张伟"></div>
           <div class="form-row" style="margin-bottom:6px"><label for="contactRel">关系</label><input id="contactRel" type="text" autocomplete="off" aria-label="与老人关系" placeholder="如 儿子"></div>
           <div class="form-row" style="margin-bottom:6px"><label for="contactPhone">电话</label><input id="contactPhone" type="tel" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="联系人电话" placeholder="如 13800000000"></div>
         </div>
-        <button class="btn sm" id="btnAddContact">＋ 添加联系人</button>
+        <button class="btn sm" id="btnAddContact"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-plus" xlink:href="#ic-plus"/></svg> 添加联系人</button>
         <div class="form-row" style="margin-top:12px">
           <label>📣 真实发送方式在「提醒设置」里配置</label>
           <div class="muted small" style="margin-bottom:4px">勾选渠道（短信 / 邮件 / 微信推送）并填手机号或邮箱、保存后，点下面的按钮就是真实发到家人手机。</div>
         </div>
-        <button class="btn orange sm" id="btnNotifyFamily" style="margin-top:4px">📣 立即真实通报家属</button>
-        <button class="btn ghost sm" id="btnFamilyBrief" style="margin-top:4px">📝 一键生成家属简报</button>
-        <button class="btn ghost sm" id="btnWeeklyFamily" style="margin-top:4px">📤 本周小结发给家属（真实发送）</button>
-        <button class="btn ghost sm" id="btnDemoNotify" style="margin-top:4px">📣 发送演示通报（不真实推送）</button>
+        <button class="btn orange sm" id="btnNotifyFamily" style="margin-top:4px"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-megaphone" xlink:href="#ic-megaphone"/></svg> 立即真实通报家属</button>
+        <button class="btn ghost sm" id="btnFamilyBrief" style="margin-top:4px"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-file-text" xlink:href="#ic-file-text"/></svg> 一键生成家属简报</button>
+        <button class="btn ghost sm" id="btnWeeklyFamily" style="margin-top:4px"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-download" xlink:href="#ic-download"/></svg> 本周小结发给家属（真实发送）</button>
+        <button class="btn ghost sm" id="btnDemoNotify" style="margin-top:4px"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-megaphone" xlink:href="#ic-megaphone"/></svg> 发送演示通报（不真实推送）</button>
       </div>
 
       <div class="card">
-        <div class="card-title">🔔 通知日志 <span class="tag">漏服/未确认推送</span></div>
+        <div class="card-title"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-bell" xlink:href="#ic-bell"/></svg> 通知日志 <span class="tag">漏服/未确认推送</span></div>
         <!-- S-12：折叠 / 清空。默认折叠，仅显示最近 5 条，避免长期运行后列表过长挤占页面 -->
         <div class="notify-tools">
           <button class="btn gray sm" id="btnNotifyToggle" aria-expanded="false">展开全部</button>
@@ -4423,7 +4582,7 @@ body.simple-mode #kbCockpit .cp-foot { display: none; }
 
       <!-- ===== v13 P1：家属远程协助（可写） ===== -->
       <div class="card">
-        <div class="card-title">🤝 家属远程协助 <span class="tag" id="assistState">未开启</span></div>
+        <div class="card-title"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-handshake" xlink:href="#ic-handshake"/></svg> 家属远程协助 <span class="tag" id="assistState">未开启</span></div>
         <div class="muted small" style="margin-bottom:10px">
           家属登录您的账号后，可以代录药品、代打卡。所有代操作都会标注「由家属代录」，您一眼就能看出是谁改的。
         </div>
@@ -4435,8 +4594,8 @@ body.simple-mode #kbCockpit .cp-foot { display: none; }
           <button class="btn orange" id="btnFamilyAssist">开启家属协助模式</button>
         </div>
         <div class="assist-actions" id="assistActions" style="display:none">
-          <button class="btn" id="btnAssistAddMed">＋ 代老人录入药品</button>
-          <button class="btn ghost" id="btnAssistCheckin">✅ 代老人打卡今日用药</button>
+          <button class="btn" id="btnAssistAddMed"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-plus" xlink:href="#ic-plus"/></svg> 代老人录入药品</button>
+          <button class="btn ghost" id="btnAssistCheckin"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-circle-check" xlink:href="#ic-circle-check"/></svg> 代老人打卡今日用药</button>
           <button class="btn ghost" id="btnAssistMute">🔕 静默当前提醒</button>
           <button class="btn gray" id="btnAssistOff">关闭协助模式</button>
         </div>
@@ -4445,13 +4604,13 @@ body.simple-mode #kbCockpit .cp-foot { display: none; }
 
       <div id="careTasks"></div>
 
-      <button class="btn sos-big" id="btnSos">🆘 紧急求助</button>
+      <button class="btn sos-big" id="btnSos"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-siren" xlink:href="#ic-siren"/></svg> 紧急求助</button>
     </section>
 
     <!-- ============ 风险筛查 ============ -->
     <section id="tab-risk" style="display:none">
       <div class="card">
-        <div class="card-title">🛡️ 用药风险智能筛查 <span class="tag" id="ruleCount">规则库自动匹配</span></div>
+        <div class="card-title"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-shield-check" xlink:href="#ic-shield-check"/></svg> 用药风险智能筛查 <span class="tag" id="ruleCount">规则库自动匹配</span></div>
         <div class="risk-hero" id="riskHero"></div>
       <button class="btn" id="btnScreen">重新筛查我的用药</button>
       <div class="small muted" style="margin-top:8px">筛查维度：药物相互作用、重复用药、老年慎用药物（含 Beers 清单 9 组）、服用时间合理性、多重用药，以及<b>与食物 / 中药的相互影响（西柚 / 酒精 / 浓茶 / 牛奶 / 甘草 / 圣约翰草）</b>——在后下方「新药冲突自查」输入即可验证。</div>
@@ -4460,7 +4619,7 @@ body.simple-mode #kbCockpit .cp-foot { display: none; }
       <div id="riskSelfCheck"></div>
       <div id="riskList"></div>
       <div class="card">
-        <div class="card-title">⚠️ 重要说明</div>
+        <div class="card-title"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-alert-triangle" xlink:href="#ic-alert-triangle"/></svg> 重要说明</div>
         <div class="small muted">
           本筛查结果由规则库自动生成，用于帮助老年人在就医时与医生、药师高效沟通，<b>不能替代医生诊断与处方</b>。
           任何用药调整都请先咨询社区医生或药师；出现胸痛、意识障碍、严重出血等情况请立即拨打 120。
@@ -4474,7 +4633,7 @@ body.simple-mode #kbCockpit .cp-foot { display: none; }
       <!-- 依从趋势窗口切换（7 / 14 / 30 天，v7 P1-1） -->
       <div id="dataRangeBar"></div>
       <div class="card">
-        <div class="card-title">📊 我的用药数据 <span class="tag">近 7 天 / 近 14 天</span></div>
+        <div class="card-title"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-bar-chart-3" xlink:href="#ic-bar-chart-3"/></svg> 我的用药数据 <span class="tag">近 7 天 / 近 14 天</span></div>
         <div class="stat-grid" id="dataStats"></div>
       </div>
       <!-- v24：累计档案（180 天窗口汇总，不随 7/14 天趋势窗口清除） -->
@@ -4486,7 +4645,7 @@ body.simple-mode #kbCockpit .cp-foot { display: none; }
       <div id="dataCharts"></div>
       <div id="dataTable"></div>
       <div class="card">
-        <div class="card-title">📤 数据导出与共享</div>
+        <div class="card-title"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-download" xlink:href="#ic-download"/></svg> 数据导出与共享</div>
         <div class="small muted" style="margin-bottom:10px">导出后可以交给社区医生或家人看，也可以自己留着。</div>
         <button class="btn" id="btnExport">导出用药行为数据（CSV）</button>
         <button class="btn gray" id="btnClearDemo" style="margin-top:10px">🧹 清空演示数据（游客模式）</button>
@@ -4498,14 +4657,14 @@ body.simple-mode #kbCockpit .cp-foot { display: none; }
 
   <!-- v19 P1-13：底部导航补 tablist / tab 语义，读屏可朗读当前板块 -->
   <nav class="tabbar" role="tablist" aria-label="板块导航">
-    <button role="tab" data-tab="home" class="on" aria-selected="true"><span class="ic" aria-hidden="true">🏠</span>首页</button>
-    <button role="tab" data-tab="chat" aria-selected="false"><span class="ic" aria-hidden="true">🤖</span>助手</button>
-    <button role="tab" data-tab="meds" aria-selected="false"><span class="ic" aria-hidden="true">💊</span>用药</button>
-    <button role="tab" data-tab="bp" aria-selected="false"><span class="ic" aria-hidden="true">🩸</span>血压</button>
-    <button role="tab" data-tab="health" aria-selected="false"><span class="ic" aria-hidden="true">🩺</span>档案</button>
-    <button role="tab" data-tab="guardian" aria-selected="false"><span class="ic" aria-hidden="true">👨‍👩‍👧</span>守护</button>
-    <button role="tab" data-tab="risk" class="tab-secondary" aria-selected="false"><span class="ic" aria-hidden="true">🛡️</span>风险</button>
-    <button role="tab" data-tab="data" class="tab-secondary" aria-selected="false"><span class="ic" aria-hidden="true">📊</span>数据</button>
+    <button role="tab" data-tab="home" class="on" aria-selected="true"><span class="ic" aria-hidden="true"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-home" xlink:href="#ic-home"/></svg></span>首页</button>
+    <button role="tab" data-tab="chat" aria-selected="false"><span class="ic" aria-hidden="true"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-bot" xlink:href="#ic-bot"/></svg></span>助手</button>
+    <button role="tab" data-tab="meds" aria-selected="false"><span class="ic" aria-hidden="true"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-pill" xlink:href="#ic-pill"/></svg></span>用药</button>
+    <button role="tab" data-tab="bp" aria-selected="false"><span class="ic" aria-hidden="true"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-droplets" xlink:href="#ic-droplets"/></svg></span>血压</button>
+    <button role="tab" data-tab="health" aria-selected="false"><span class="ic" aria-hidden="true"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-stethoscope" xlink:href="#ic-stethoscope"/></svg></span>档案</button>
+    <button role="tab" data-tab="guardian" aria-selected="false"><span class="ic" aria-hidden="true"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-users" xlink:href="#ic-users"/></svg></span>守护</button>
+    <button role="tab" data-tab="risk" class="tab-secondary" aria-selected="false"><span class="ic" aria-hidden="true"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-shield-check" xlink:href="#ic-shield-check"/></svg></span>风险</button>
+    <button role="tab" data-tab="data" class="tab-secondary" aria-selected="false"><span class="ic" aria-hidden="true"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-bar-chart-3" xlink:href="#ic-bar-chart-3"/></svg></span>数据</button>
   </nav>
 
   <!-- v22 P1-12：低频入口聚合入口（移动端）。
@@ -4522,31 +4681,31 @@ body.simple-mode #kbCockpit .cp-foot { display: none; }
        风险筛查 / 我的数据已放回底栏（见 .tabbar 媒体查询） -->
 
   <!-- ⌂ 回首页浮动键（手机专享，不在首页时显示，一点即回） -->
-  <button id="kbBackPill" type="button" aria-label="返回上一页">← 返回</button>
-  <button id="kbHomePill" type="button" aria-label="回首页">⌂ 回首页</button>
-  <button id="kbQuickFab" type="button" aria-label="快捷功能">⚡</button>
+  <button id="kbBackPill" type="button" aria-label="返回上一页"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-arrow-left" xlink:href="#ic-arrow-left"/></svg> 返回</button>
+  <button id="kbHomePill" type="button" aria-label="回首页"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-house" xlink:href="#ic-house"/></svg> 回首页</button>
+  <button id="kbQuickFab" type="button" aria-label="快捷功能"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-zap" xlink:href="#ic-zap"/></svg></button>
   <div id="kbQuickPanel" role="menu" aria-label="快捷跳转">
-    <button data-q="guide">📖 操作手册</button>
+    <button data-q="guide"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-book-open" xlink:href="#ic-book-open"/></svg> 操作手册</button>
     <button data-q="wiz">🎓 第一次怎么用</button>
-    <button data-q="voicetest">🔊 测一下能不能说话</button>
-    <button data-q="safecheck">🛡️ 页面安全自检</button>
-    <button data-q="chat">🤖 问智能体</button>
-    <button data-q="meds">💊 去打卡</button>
-    <button data-q="addmed">＋ 添加药品</button>
-    <button data-q="health">🩸 记血压</button>
-    <button data-q="adr">🩺 报告不舒服</button>
+    <button data-q="voicetest"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-volume-2" xlink:href="#ic-volume-2"/></svg> 测一下能不能说话</button>
+    <button data-q="safecheck"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-shield-check" xlink:href="#ic-shield-check"/></svg> 页面安全自检</button>
+    <button data-q="chat"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-bot" xlink:href="#ic-bot"/></svg> 问智能体</button>
+    <button data-q="meds"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-pill" xlink:href="#ic-pill"/></svg> 去打卡</button>
+    <button data-q="addmed"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-plus" xlink:href="#ic-plus"/></svg> 添加药品</button>
+    <button data-q="health"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-droplets" xlink:href="#ic-droplets"/></svg> 记血压</button>
+    <button data-q="adr"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-stethoscope" xlink:href="#ic-stethoscope"/></svg> 报告不舒服</button>
     <button data-q="guardian">👨‍‍👧 家属守护</button>
-    <button data-q="risk">⚠️ 风险筛查</button>
-    <button data-q="data">📊 本周小结</button>
+    <button data-q="risk"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-alert-triangle" xlink:href="#ic-alert-triangle"/></svg> 风险筛查</button>
+    <button data-q="data"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-bar-chart-3" xlink:href="#ic-bar-chart-3"/></svg> 本周小结</button>
   </div>
   <!-- v24：图示操作手册（⚡入口；老人/家属双页签，图文对照） -->
   <div id="kbGuideModal" class="mask" style="display:none">
     <div class="dialog guide-dialog" role="dialog" aria-modal="true" aria-label="操作手册">
-      <button type="button" class="guide-close" id="kbGuideClose" aria-label="关闭手册">✕ 关闭</button>
+      <button type="button" class="guide-close" id="kbGuideClose" aria-label="关闭手册"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-x" xlink:href="#ic-x"/></svg> 关闭</button>
       <h3 class="guide-title">📖 操作手册</h3>
       <div class="guide-tabs" role="tablist">
         <button type="button" class="guide-tab on" data-gt="elder" role="tab" aria-selected="true">👴 给老人看</button>
-        <button type="button" class="guide-tab" data-gt="family" role="tab" aria-selected="false">👨‍👩‍👧 给家属看</button>
+        <button type="button" class="guide-tab" data-gt="family" role="tab" aria-selected="false"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-users" xlink:href="#ic-users"/></svg> 给家属看</button>
       </div>
       <div class="guide-warm">慢慢来，不着急。用两次就熟了，忘了就点右上角⚡看这本小手册。</div>
       <div class="guide-body" id="guideElder"></div>
@@ -4556,7 +4715,7 @@ body.simple-mode #kbCockpit .cp-foot { display: none; }
   <div id="kbMissedBar" role="alert" style="display:none"></div>
 
   <!-- v19 P1-11 / P1-10：长页回顶、聊天「回到最新」 -->
-  <button id="backTop" type="button" aria-label="回到页面顶部" title="回到顶部">↑</button>
+  <button id="backTop" type="button" aria-label="回到页面顶部" title="回到顶部"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-arrow-up" xlink:href="#ic-arrow-up"/></svg></button>
   <button id="toLatest" type="button" aria-label="回到最新消息" title="回到最新">↓ 回到最新</button>
 
   <!-- v19 P1-15：弱网离线横幅 -->
@@ -6296,7 +6455,7 @@ EMC.Engine = (function () {
         steps: ['识别药品实体：' + d.name, '检索药品知识库', '匹配老年人生理特点规则', '生成适老化表达'],
         drug: d.id,
         card: {
-          type: 'drug', title: d.name, icon: '💊', tone: 'primary',
+          type: 'drug', title: d.name, icon: '<svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-pill" xlink:href="#ic-pill"/></svg>', tone: 'primary',
           body: {
             items: [
               { k: '类别', v: d.cat },
@@ -6318,7 +6477,7 @@ EMC.Engine = (function () {
         steps: ['命中知识条目：' + best.q, '语义标签命中 ' + bestTag + ' 项', '相似度得分 ' + bestScore, '附加老年生理特点提示'],
         kb: best.id,
         card: {
-          type: 'knowledge', title: best.q, icon: '📖', tone: 'primary',
+          type: 'knowledge', title: best.q, icon: '<svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-book-open" xlink:href="#ic-book-open"/></svg>', tone: 'primary',
           body: { items: [{ k: '解答', v: best.a }] },
           note: tip ? ('👴 ' + tip.text) : '',
           actions: []
@@ -6535,7 +6694,7 @@ EMC.Engine = (function () {
     }
     var riskCard = res.count
       ? {
-          type: 'risk', title: '用药风险筛查结果', icon: '🛡️', tone: (res.high ? 'danger' : (res.medium ? 'warn' : 'ok')),
+          type: 'risk', title: '用药风险筛查结果', icon: '<svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-shield-check" xlink:href="#ic-shield-check"/></svg>', tone: (res.high ? 'danger' : (res.medium ? 'warn' : 'ok')),
           body: {
             items: res.findings.slice(0, 3).map(function (f) {
               return { k: levelName(f.level), v: f.title + '：' + f.advice };
@@ -6545,7 +6704,7 @@ EMC.Engine = (function () {
           actions: [{ label: '查看完整风险清单', action: 'tab', target: 'risk' }]
         }
       : {
-          type: 'risk', title: '用药风险筛查结果', icon: '🛡️', tone: 'ok',
+          type: 'risk', title: '用药风险筛查结果', icon: '<svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-shield-check" xlink:href="#ic-shield-check"/></svg>', tone: 'ok',
           body: { items: [{ k: '结果', v: '未发现明确的相互作用或重复用药风险。' }] },
           note: '请继续保持规律服药，并每半年做一次用药重整。',
           actions: [{ label: '前往风险筛查', action: 'tab', target: 'risk' }]
@@ -7759,7 +7918,7 @@ EMC.Engine = (function () {
       ],
       action: null,
       card: {
-        type: 'care', title: '今天该做什么', icon: '🧭',
+        type: 'care', title: '今天该做什么', icon: '<svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-compass" xlink:href="#ic-compass"/></svg>',
         tone: urgent.length ? 'danger' : (todo[0] && todo[0].level >= 2 ? 'warn' : 'ok'),
         body: {
           items: todo.slice(0, 4).map(function (t, i) {
@@ -7834,7 +7993,7 @@ EMC.Engine = (function () {
       steps: ['汇总今日打卡 / 一周依从 / 风险 / 血压 / 余药数据', '生成本地综合研判'],
       action: null,
       card: {
-        type: 'care', title: '综合研判', icon: '🚀', tone: (missed >= 2 || bpBad >= 2) ? 'warn' : 'ok',
+        type: 'care', title: '综合研判', icon: '<svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-rocket" xlink:href="#ic-rocket"/></svg>', tone: (missed >= 2 || bpBad >= 2) ? 'warn' : 'ok',
         body: { items: [
           { k: '今日', v: '已服 ' + taken + ' / 应服 ' + td.length + (missed ? ('，漏服 ' + missed) : '') },
           { k: '一周依从', v: s7.rate + '%' },
@@ -10946,7 +11105,7 @@ EMC.Care = (function () {
       var h = Math.round(t.getBoundingClientRect().height);
       if (h > 0) document.documentElement.style.setProperty('--tabh', h + 'px');
     }
-    /* v45：实测顶栏高度写入 --topbar-h —— 语音播报条 / 「← 返回」「⌂ 回首页」
+    /* v45：实测顶栏高度写入 --topbar-h —— 语音播报条 / 「<svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-arrow-left" xlink:href="#ic-arrow-left"/></svg> 返回」「<svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-house" xlink:href="#ic-house"/></svg> 回首页」
      * 浮动键都锚定它。移动端顶栏 flex-wrap 换行后高度 >70px，
      * 原来写死 top:70px / top:8px 会压住顶栏标题（实测截图确认）。
      * ResizeObserver 覆盖换行、字号切换、横竖屏等一切高度变化。 */
@@ -11464,7 +11623,7 @@ EMC.Care = (function () {
         : r.status === 'missed' ? '<span class="warn-red">✘ 今天没吃</span><button class="btn sm gray" data-sp-taken="' + r.id + '">现在补上</button>'
         : (!duePassed(r)
           ? '<span class="pill pending" style="opacity:.7">⏳ ' + esc(r.time || '') + ' 后可打卡</span>'
-          : '<button class="btn sm" style="background:#2e7d32;color:#fff" data-sp-taken="' + r.id + '">✅ 已服用</button><button class="btn sm gray" data-sp-missed="' + r.id + '">没吃</button>');
+          : '<button class="btn sm" style="background:#2e7d32;color:#fff" data-sp-taken="' + r.id + '"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-circle-check" xlink:href="#ic-circle-check"/></svg> 已服用</button><button class="btn sm gray" data-sp-missed="' + r.id + '">没吃</button>');
       var mm2 = S.meds.filter(function (x) { return x.mid === r.mid; })[0];
       /* v44（H1）：用白名单后的值拼接，不要用原始 mm2.photo */
       var ph2v = mm2 ? safeImgSrc(mm2.photo) : '';
@@ -11719,7 +11878,7 @@ EMC.Care = (function () {
     var names = od.map(function (r) { var d = E.drugOf(r.mid); return d ? d.name : r.mid; }).slice(0, 3).join('、');
     var slotLab = EMC.slotOf(first.slot).label;
     bar.innerHTML = '<b>💊 有药还没吃：</b>' + esc(names) + '（' + slotLab + (od.length > 1 ? ('，共 ' + od.length + ' 次') : '') + '）' +
-      '<div class="mb-btns"><button class="mb-ok" id="mbTaken">✅ 我吃过了</button><button class="mb-go" id="mbGo">💊 现在去吃</button><button class="mb-x" id="mbX">✕ 待会再说</button></div>';
+      '<div class="mb-btns"><button class="mb-ok" id="mbTaken"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-circle-check" xlink:href="#ic-circle-check"/></svg> 我吃过了</button><button class="mb-go" id="mbGo"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-pill" xlink:href="#ic-pill"/></svg> 现在去吃</button><button class="mb-x" id="mbX"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-x" xlink:href="#ic-x"/></svg> 待会再说</button></div>';
     bar.style.display = 'block';
     document.getElementById('mbTaken').onclick = function () {
       try { sessionStorage.setItem('kbMissedHideUntil', String(Date.now() + 600000)); } catch (e) {}
@@ -11943,7 +12102,7 @@ EMC.Care = (function () {
       steps: ['读取今日用药计划 ' + todayRecs.length + ' 条', '计算待服 / 已打卡次数',
         '推算下次用药时段：' + (next ? next.slot.label : '今日已完成'), '汇总近 7 天依从率与风险等级'],
       card: {
-        type: 'today', title: '今日概览', icon: '📅',
+        type: 'today', title: '今日概览', icon: '<svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-calendar-days" xlink:href="#ic-calendar-days"/></svg>',
         tone: pending ? 'warn' : 'ok',
         body: {
           items: [
@@ -12015,7 +12174,7 @@ EMC.Care = (function () {
       meta.steps.forEach(function (s) { var li = document.createElement('li'); li.textContent = s; ol.appendChild(li); });
       det.appendChild(sum); det.appendChild(ol);
       var sp = document.createElement('button');
-      sp.className = 'btn ghost sm speak-btn'; sp.textContent = '🔊 再读一遍';
+      sp.className = 'btn ghost sm speak-btn'; sp.textContent = '<svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-volume-2" xlink:href="#ic-volume-2"/></svg> 再读一遍';
       sp.addEventListener('click', function () { V.speak(text); });
       det.appendChild(sp);
       bub.appendChild(det);
@@ -12481,13 +12640,13 @@ EMC.Care = (function () {
 
   /* 首页入口定义：bk 指定该入口取哪一类角标（默认与 tab 同名） */
   var HOME_ENTRIES = [
-    { tab: 'chat', ic: '🤖', nm: '智能助手', ds: '语音 / 文字问用药，多轮对话' },
-    { tab: 'meds', ic: '💊', nm: '用药管理', ds: '今日清单、服药打卡、余药提醒' },
-    { tab: 'health', ic: '🩺', nm: '健康档案', ds: '血压血糖记录、统计与趋势' },
-    { tab: 'guardian', ic: '👨‍👩‍👧', nm: '家属守护', ds: '紧急联系人、家属通报与求助' },
-    { tab: 'risk', ic: '🛡️', nm: '风险筛查', ds: '相互作用、重复用药与多重用药' },
-    { tab: 'data', ic: '📊', nm: '我的数据', ds: '依从率、图表分析与数据导出' },
-    { tab: 'guardian', bk: 'care', ic: '🤝', nm: '关怀任务', ds: '给家人安排的小事待办清单' },
+    { tab: 'chat', ic: '<svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-bot" xlink:href="#ic-bot"/></svg>', nm: '智能助手', ds: '语音 / 文字问用药，多轮对话' },
+    { tab: 'meds', ic: '<svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-pill" xlink:href="#ic-pill"/></svg>', nm: '用药管理', ds: '今日清单、服药打卡、余药提醒' },
+    { tab: 'health', ic: '<svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-stethoscope" xlink:href="#ic-stethoscope"/></svg>', nm: '健康档案', ds: '血压血糖记录、统计与趋势' },
+    { tab: 'guardian', ic: '<svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-users" xlink:href="#ic-users"/></svg>', nm: '家属守护', ds: '紧急联系人、家属通报与求助' },
+    { tab: 'risk', ic: '<svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-shield-check" xlink:href="#ic-shield-check"/></svg>', nm: '风险筛查', ds: '相互作用、重复用药与多重用药' },
+    { tab: 'data', ic: '<svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-bar-chart-3" xlink:href="#ic-bar-chart-3"/></svg>', nm: '我的数据', ds: '依从率、图表分析与数据导出' },
+    { tab: 'guardian', bk: 'care', ic: '<svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-handshake" xlink:href="#ic-handshake"/></svg>', nm: '关怀任务', ds: '给家人安排的小事待办清单' },
     { tab: 'health', bk: 'weekly', ic: '🗓️', nm: '本周小结', ds: '一周用药与健康回顾，可朗读' }
   ];
 
@@ -12668,15 +12827,15 @@ EMC.Care = (function () {
   /* —— 跨模块综合研判：用药/健康/风险/余药/家属数据一起看，产出优先级建议 —— */
   function kbInsights(snap) {
     var out = [];
-    if (snap.adrSev > 0) out.push({ tone: 'danger', ic: '🩺', tx: '今天报告了<b>明显不适</b>，建议今天就联系医生，或让家人陪您就诊。', go: 'guardian' });
-    if (snap.risk === '高风险' || snap.risk === '中风险') out.push({ tone: snap.risk === '高风险' ? 'danger' : 'warn', ic: '⚠️', tx: '当前用药风险<b>' + snap.risk + '</b>（命中 ' + snap.riskCount + ' 项），抽空看看详情。', go: 'risk' });
+    if (snap.adrSev > 0) out.push({ tone: 'danger', ic: '<svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-stethoscope" xlink:href="#ic-stethoscope"/></svg>', tx: '今天报告了<b>明显不适</b>，建议今天就联系医生，或让家人陪您就诊。', go: 'guardian' });
+    if (snap.risk === '高风险' || snap.risk === '中风险') out.push({ tone: snap.risk === '高风险' ? 'danger' : 'warn', ic: '<svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-alert-triangle" xlink:href="#ic-alert-triangle"/></svg>', tx: '当前用药风险<b>' + snap.risk + '</b>（命中 ' + snap.riskCount + ' 项），抽空看看详情。', go: 'risk' });
     if (snap.missed >= 2) out.push({ tone: 'warn', ic: '⏰', tx: '今天有 <b>' + snap.missed + ' 次漏服</b>，现在补上还来得及，也可以让家人帮您记着。', go: 'meds' });
     if (snap.low.length) out.push({ tone: 'warn', ic: '📦', tx: '<b>' + esc(snap.low[0].name) + '</b> 等 ' + snap.low.length + ' 种药快吃完了，记得提前补充。', go: 'meds' });
-    if (snap.bpBad >= 2) out.push({ tone: 'warn', ic: '🩸', tx: '最近血压<b>多次偏高</b>，复诊时把记录带给医生看看。', go: 'health' });
-    if (snap.gluBad >= 2) out.push({ tone: 'warn', ic: '🩸', tx: '最近血糖<b>多次异常</b>，注意饮食，必要时咨询医生。', go: 'health' });
-    if (snap.pending > 0 && snap.missed < 2) out.push({ tone: 'info', ic: '💊', tx: '今天还有 <b>' + snap.pending + ' 次药</b>没吃，点我去打卡。', go: 'meds' });
+    if (snap.bpBad >= 2) out.push({ tone: 'warn', ic: '<svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-droplets" xlink:href="#ic-droplets"/></svg>', tx: '最近血压<b>多次偏高</b>，复诊时把记录带给医生看看。', go: 'health' });
+    if (snap.gluBad >= 2) out.push({ tone: 'warn', ic: '<svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-droplets" xlink:href="#ic-droplets"/></svg>', tx: '最近血糖<b>多次异常</b>，注意饮食，必要时咨询医生。', go: 'health' });
+    if (snap.pending > 0 && snap.missed < 2) out.push({ tone: 'info', ic: '<svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-pill" xlink:href="#ic-pill"/></svg>', tx: '今天还有 <b>' + snap.pending + ' 次药</b>没吃，点我去打卡。', go: 'meds' });
     if (snap.streak >= 3) out.push({ tone: 'ok', ic: '🏅', tx: '已<b>连续按时 ' + snap.streak + ' 天</b>，您做得真好，继续保持！', go: 'data' });
-    if (snap.rate > 0 && snap.rate < 70) out.push({ tone: 'warn', ic: '📉', tx: '本周依从率 <b>' + snap.rate + '%</b>，偏低。要不要调整一下提醒时间？', go: 'data' });
+    if (snap.rate > 0 && snap.rate < 70) out.push({ tone: 'warn', ic: '<svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-trending-down" xlink:href="#ic-trending-down"/></svg>', tx: '本周依从率 <b>' + snap.rate + '%</b>，偏低。要不要调整一下提醒时间？', go: 'data' });
     if (!out.length) out.push({ tone: 'ok', ic: '🌿', tx: '各板块数据都正常，用药、血压、余量都没问题，保持得好。', go: 'data' });
     var rank = { danger: 0, warn: 1, info: 2, ok: 3 };
     out.sort(function (a, b) { return rank[a.tone] - rank[b.tone]; });
@@ -13002,7 +13161,7 @@ EMC.Care = (function () {
   function wizData() {
     return [
       {
-        ic: '🔊', t: '第一步：先把声音打开',
+        ic: '<svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-volume-2" xlink:href="#ic-volume-2"/></svg>', t: '第一步：先把声音打开',
         d: '打开以后，康伴会<b>用说话</b>提醒您吃药，您不用盯着字也能听明白。<br>点一下下面这个大按钮就行。',
         b: '🔊 打开声音', c: '', s: '以后想关，点右上角 🔊 一键关',
         go: function (next) {
@@ -13033,7 +13192,7 @@ EMC.Care = (function () {
         }
       },
       {
-        ic: '💊', t: '第三步：添加您要吃的药',
+        ic: '<svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-pill" xlink:href="#ic-pill"/></svg>', t: '第三步：添加您要吃的药',
         d: '进去以后，<b>扫一下药盒</b>或把药名写进去就行。<br>添加完，康伴就会到点提醒您吃药。',
         b: '💊 去添加第一个药', c: '', s: '暂时不加也行，之后在「用药管理」随时能加',
         go: function (next) {
@@ -13055,8 +13214,8 @@ EMC.Care = (function () {
     var st = wizData();
     if (wizN >= st.length) {
       body.innerHTML = '<div class="wiz-badge">🎉 好了！您已经会用康伴了</div>' +
-        '<p class="wiz-done">以后就三件事：<br><b>吃药</b>（到点它会叫您）<br><b>量血压</b>（每天记一次）<br><b>求助</b>（不舒服就点它）<br>忘了怎么用，点右上角 ⚡ 看小手册。</p>' +
-        '<button class="wiz-big" id="wizGoHome" type="button">🏠 回首页<small>大字模式已经开好了</small></button>';
+        '<p class="wiz-done">以后就三件事：<br><b>吃药</b>（到点它会叫您）<br><b>量血压</b>（每天记一次）<br><b>求助</b>（不舒服就点它）<br>忘了怎么用，点右上角 <svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-zap" xlink:href="#ic-zap"/></svg> 看小手册。</p>' +
+        '<button class="wiz-big" id="wizGoHome" type="button"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-home" xlink:href="#ic-home"/></svg> 回首页<small>大字模式已经开好了</small></button>';
       var gh = $id('wizGoHome');
       if (gh) gh.addEventListener('click', function () { wizDone(); closeKbWiz(); try { switchTab('home'); } catch (e) {} });
       try { V.speak('好了！您已经会用康伴了。到点吃药它会叫您，不舒服就点求助。'); } catch (e) {}
@@ -13130,7 +13289,7 @@ EMC.Care = (function () {
       m.className = 'mask';
       m.style.display = 'none';
       m.innerHTML = '<div class="dialog kb-plain-dlg" role="dialog" aria-modal="true">' +
-        '<button type="button" class="guide-close" id="kbPlainClose" aria-label="关闭">✕ 关闭</button>' +
+        '<button type="button" class="guide-close" id="kbPlainClose" aria-label="关闭"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-x" xlink:href="#ic-x"/></svg> 关闭</button>' +
         '<h3 class="guide-title" id="kbPlainTitle"></h3>' +
         '<div id="kbPlainBody" class="kb-plain-body"></div></div>';
       document.body.appendChild(m);
@@ -13362,7 +13521,7 @@ EMC.Care = (function () {
       var warn = (lowCls === 'low') ? ' <span class="pill missed">余药告急</span>'
         : (lowCls === 'warn' ? ' <span class="pill pending">余药偏少</span>' : '');
       var refillBtn = remain != null ? '<button class="btn orange sm" data-refill="' + m.id + '">一键补充</button>' : '';
-      var guideBtn = '<button class="btn gray sm" data-guide="' + m.id + '">🔊 专业指导</button>';
+      var guideBtn = '<button class="btn gray sm" data-guide="' + m.id + '"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-volume-2" xlink:href="#ic-volume-2"/></svg> 专业指导</button>';
       var editBtn = '<button class="btn gray sm" data-edit="' + m.id + '">编辑</button>';
       // v7 P1-2：近 7 天依从率小标
       var adh7 = medAdherence7(m.mid);
@@ -13757,7 +13916,7 @@ EMC.Care = (function () {
     }).join('');
     var mask = document.createElement('div');
     mask.className = 'warn-mask';
-    mask.innerHTML = '<div class="warn-card"><button class="warn-close" id="warnX" aria-label="关闭警告">✕</button>' +
+    mask.innerHTML = '<div class="warn-card"><button class="warn-close" id="warnX" aria-label="关闭警告"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-x" xlink:href="#ic-x"/></svg></button>' +
       '<div class="warn-title">⚠️ 药物相互作用警告</div>' +
       '<div class="warn-body">这个药和您正在用的药可能有冲突：<br>' + lines + '请先咨询医生或药师，不要自行停药、换药。</div>' +
       '<div class="warn-btns"><button class="warn-cancel" id="warnCancel">取消添加</button><button class="warn-ok" id="warnOk">仍然添加</button></div></div>';
@@ -14564,7 +14723,7 @@ EMC.Care = (function () {
       var mask = document.createElement('div'); mask.className = 'mask';
       mask.innerHTML = '<div class="dialog brief"><h3>📝 家属简报</h3>' +
         '<div class="brief-text" style="white-space:pre-wrap;line-height:1.85;font-size:18px">' + esc(brief) + '</div>' +
-        '<div class="btn-row"><button class="btn orange" id="briefNotify">📣 立即通报家属</button>' +
+        '<div class="btn-row"><button class="btn orange" id="briefNotify"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-megaphone" xlink:href="#ic-megaphone"/></svg> 立即通报家属</button>' +
         '<button class="btn gray" id="briefClose">关闭</button></div></div>';
       document.body.appendChild(mask);
       mask.querySelector('#briefClose').addEventListener('click', function () { if (document.body.contains(mask)) document.body.removeChild(mask); });
@@ -14747,7 +14906,7 @@ EMC.Care = (function () {
       '<div class="drugs">涉及：' + f.drugs.map(function (x) { return esc(x); }).join(' + ') + '</div>' +
       '<p>' + esc(f.detail) + '</p>' +
       '<div class="adv"><b>建议：</b>' + esc(f.advice) + '</div>' +
-      '<button class="btn ghost sm ask-btn" data-ask="帮我解读：' + esc(f.title) + '">🤖 让智能体解读</button></div>';
+      '<button class="btn ghost sm ask-btn" data-ask="帮我解读：' + esc(f.title) + '"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-bot" xlink:href="#ic-bot"/></svg> 让智能体解读</button></div>';
   }
 
   /* 跳转到对话并预填文本发送 */
@@ -14797,12 +14956,12 @@ EMC.Care = (function () {
     if (wk) {
       var weeklySpeak = '本周小结：' + weekly + ' 风险等级：' + res.level + '，命中' + res.count + '项。' + trendText;
       wk.innerHTML =
-        '<div class="card weekly-card fade-in"><div class="card-title">📌 本周小结 <span class="tag">近 7 天</span></div>' +
+        '<div class="card weekly-card fade-in"><div class="card-title"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-pin" xlink:href="#ic-pin"/></svg> 本周小结 <span class="tag">近 7 天</span></div>' +
         (reward ? '<div class="reward fade-in">' + reward + '</div>' : '') +
         '<div class="weekly-section"><h4>① 用药依从</h4><p>应服 ' + s7.total + ' 次 · 已服 ' + s7.taken + ' 次 · 漏服 ' + s7.missed + ' 次<br>依从率 <b>' + s7.rate + '%</b>' + (s7.streak >= 1 ? ' · 连续按时 ' + s7.streak + ' 天' : '') + '</p></div>' +
         '<div class="weekly-section"><h4>② 健康趋势</h4><p>' + esc(trendText) + '</p></div>' +
         '<div class="weekly-section"><h4>③ 用药风险</h4><p>综合判定 <b>' + res.level + '</b>，命中提示 ' + res.count + ' 项。详见「风险筛查」页。</p></div>' +
-        '<div class="weekly-read"><button class="btn orange btn-lg" id="wkRead">🔊 再读一遍</button></div></div>';
+        '<div class="weekly-read"><button class="btn orange btn-lg" id="wkRead"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-volume-2" xlink:href="#ic-volume-2"/></svg> 再读一遍</button></div></div>';
       var readBtn = $id('wkRead');
       if (readBtn) readBtn.addEventListener('click', function () { V.speak(weeklySpeak); });
     }
@@ -14967,7 +15126,7 @@ EMC.Care = (function () {
     var mask = document.createElement('div');
     mask.className = 'reminder-full adr-mask';
     mask.setAttribute('role', 'dialog'); mask.setAttribute('aria-modal', 'true');
-    mask.innerHTML = '<button class="rem-close" id="adrClose" aria-label="稍后再问">✕ 稍后</button>' +
+    mask.innerHTML = '<button class="rem-close" id="adrClose" aria-label="稍后再问"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-x" xlink:href="#ic-x"/></svg> 稍后</button>' +
       '<div class="rem-body"><h3 class="rem-title">🩺 今天吃药后，身体有没有不舒服？' + (addr === '您' ? '' : ('，' + esc(addr))) + '</h3>' +
       '<div class="rem-actions" style="margin-top:14px">' +
       '<button class="btn-lg" id="adrNone">😊 没有不舒服</button>' +
@@ -15046,7 +15205,7 @@ EMC.Care = (function () {
         names.map(function (m) {
           return '<button class="chip adr-mid" data-mid="' + esc(m.mid) + '">' + esc(m.label) + '</button>';
         }).join('') +
-        '<button class="chip adr-mid" data-mid="">❓ 说不清</button></div>' +
+        '<button class="chip adr-mid" data-mid=""><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-help-circle" xlink:href="#ic-help-circle"/></svg> 说不清</button></div>' +
         '<div class="rem-actions" style="margin-top:14px">' +
         '<button class="btn-lg" id="adrSkipMed">跳过</button>' +
         '<button class="btn-lg" id="adrNoCause" style="background:#5cb85c;color:#fff">都不是</button></div>';
@@ -15293,7 +15452,7 @@ next.names.map(function (n) { return esc(n.name) + '（' + esc(n.dose) + '）'; 
     mask.setAttribute('aria-label', '服药提醒：' + slot.label + '，请确认是否已服用');
     // D-12 需求 3：关闭按钮改为带文字的明显按钮（不再是易被漏找的无文字小 ✕）
     mask.innerHTML = '<button class="rem-close" id="remClose" title="关闭并在 10 分钟内不再提醒" ' +
-      'aria-label="关闭提醒，10 分钟内不再提醒">✕ 关闭</button>' +
+      'aria-label="关闭提醒，10 分钟内不再提醒"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-x" xlink:href="#ic-x"/></svg> 关闭</button>' +
       /* v44（M1）：同上，addr 需要转义 */
       '<div class="rem-body"><h3 class="rem-title">⏰ 该吃药啦' + (addr === '您' ? '' : ('，' + esc(addr))) + (repeatN >= 2 ? ('（第' + repeatN + '次提醒）') : '') + '</h3>' +
       '<div class="muted">当前时段：' + slot.icon + ' ' + slot.label + '　' + slot.range + '</div>' +
@@ -15308,7 +15467,7 @@ next.names.map(function (n) { return esc(n.name) + '（' + esc(n.dose) + '）'; 
       }).join('') + '</div>' +
       '<div class="rem-footer">' + footer + '</div>' +
       '<div class="rem-actions">' +
-      '<button class="btn-lg" id="dlgTaken">✅ 已服用</button>' +
+      '<button class="btn-lg" id="dlgTaken"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-circle-check" xlink:href="#ic-circle-check"/></svg> 已服用</button>' +
       // D-12 需求 1 / S-13：明确「稍后提醒」出口，点击后 10 分钟内不再重复弹同一时段
       '<button class="btn-lg rem-snooze" id="dlgSnooze">⏰ 稍后提醒（' + SNOOZE_MINUTES + ' 分钟后）</button>' +
       '<button class="btn-lg gray" id="dlgLater">稍后再说</button></div>' +
@@ -15731,7 +15890,7 @@ next.names.map(function (n) { return esc(n.name) + '（' + esc(n.dose) + '）'; 
       '<div class="notice-family">都不填就不改密码。要改的话必须先填当前密码，这样别人就算拿到这台手机也改不了您的密码。</div>' +
       '<div class="form-row" style="margin-top:14px"><label class="switch-row">开启家属通报通知' +
         '<input type="checkbox" id="ucNotify" ' + (S.profile.notifyEnabled ? 'checked' : '') + '></label></div>' +
-      '<div class="card-title" style="margin-top:14px">🎤 语音设置</div>' +
+      '<div class="card-title" style="margin-top:14px"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-mic" xlink:href="#ic-mic"/></svg> 语音设置</div>' +
       '<div class="form-row"><label>播报语速（慢　<span id="ucRateV"></span>　快）</label>' +
         '<input type="range" id="ucRate" min="0.6" max="1.2" step="0.05" value="' + (S.settings.ttsRate || 0.9) + '"></div>' +
       '<div class="form-row"><label>播报音量（小　<span id="ucVolV"></span>　大）</label>' +
@@ -16108,7 +16267,7 @@ next.names.map(function (n) { return esc(n.name) + '（' + esc(n.dose) + '）'; 
     var node = pushMsg('agent', label, {
       intentLabel: '语音确认',
       card: {
-        type: 'voice-confirm', title: '请确认语音录入', icon: '🎤', tone: 'warn',
+        type: 'voice-confirm', title: '请确认语音录入', icon: '<svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-mic" xlink:href="#ic-mic"/></svg>', tone: 'warn',
         body: { items: [] },
         note: '确认后才会记入档案；弄错了可点「重说」或「改用文字」。',
         actions: [
@@ -16286,7 +16445,7 @@ next.names.map(function (n) { return esc(n.name) + '（' + esc(n.dose) + '）'; 
     box.innerHTML = '<div class="card weekly-report">' +
       '<div class="card-title">🗓️ 本周健康小结 <span class="tag">适老化口语版</span></div>' +
       '<div class="wr-text" style="white-space:pre-wrap;line-height:1.9;font-size:18px">' + esc(text) + '</div>' +
-      '<div class="wr-actions"><button class="btn orange btn-lg" id="wrSpeak">🔊 念给我听</button>' +
+      '<div class="wr-actions"><button class="btn orange btn-lg" id="wrSpeak"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-volume-2" xlink:href="#ic-volume-2"/></svg> 念给我听</button>' +
       '<button class="btn gray btn-lg" id="wrGoto">查看完整数据</button></div></div>';
     var sp = $id('wrSpeak');
     if (sp) sp.addEventListener('click', function () {
@@ -16380,7 +16539,7 @@ next.names.map(function (n) { return esc(n.name) + '（' + esc(n.dose) + '）'; 
     var box = $id('careTasks');
     if (!box) return;
     var tasks = (EMC.Care && EMC.Care.getTasks) ? EMC.Care.getTasks() : [];
-    var html = '<div class="card"><div class="card-title">🤝 家属关怀任务 <span class="tag">' + tasks.length + ' 项</span></div>' +
+    var html = '<div class="card"><div class="card-title"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-handshake" xlink:href="#ic-handshake"/></svg> 家属关怀任务 <span class="tag">' + tasks.length + ' 项</span></div>' +
       '<div class="care-add"><input id="careInput" type="text" placeholder="如：周三陪妈妈去复诊" aria-label="新增关怀任务">' +
       '<button class="btn orange sm" id="careAdd" style="width:auto">添加</button></div>';
     if (!tasks.length) {
@@ -16576,7 +16735,7 @@ next.names.map(function (n) { return esc(n.name) + '（' + esc(n.dose) + '）'; 
         }).join('') + '</div>' : '<div class="muted small">还没有关联这个病的药品，可从下面常用药里一键添加。</div>') +
         (canAdd.length ? '<div class="cc-rec"><div class="cc-rec-t">常用药，点一下直接添加：</div>' +
           canAdd.map(function (dr) {
-            return '<button class="btn sm rec-add" data-recmed="' + esc(dr.id) + '" data-recdis="' + esc(d.key) + '">＋ ' + esc(dr.name) + '</button>';
+            return '<button class="btn sm rec-add" data-recmed="' + esc(dr.id) + '" data-recdis="' + esc(d.key) + '"><svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-plus" xlink:href="#ic-plus"/></svg> ' + esc(dr.name) + '</button>';
           }).join('') + '</div>' : '') +
         '</div>';
     }).join('');
@@ -17087,13 +17246,13 @@ next.names.map(function (n) { return esc(n.name) + '（' + esc(n.dose) + '）'; 
   /* 说明：图标沿用项目已在用的 emoji 字形（🛡️📊🌗❓📈👴…），
      避开部分安卓机emoji 字体缺失时会显示为方框的生僻字形（如 👤🔤）。*/
   var MORE_ITEMS = [
-    { id: 'mi-risk',  kind: 'tab',   tab: 'risk',  ic: '🛡️', nm: '风险筛查', ds: '相互作用与多重用药检查' },
-    { id: 'mi-data',  kind: 'tab',   tab: 'data',  ic: '📊', nm: '我的数据', ds: '依从率、图表与数据导出' },
+    { id: 'mi-risk',  kind: 'tab',   tab: 'risk',  ic: '<svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-shield-check" xlink:href="#ic-shield-check"/></svg>', nm: '风险筛查', ds: '相互作用与多重用药检查' },
+    { id: 'mi-data',  kind: 'tab',   tab: 'data',  ic: '<svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-bar-chart-3" xlink:href="#ic-bar-chart-3"/></svg>', nm: '我的数据', ds: '依从率、图表与数据导出' },
     { id: 'mi-uc',    kind: 'uc',    ic: '👴', nm: '用户中心', ds: '账号、字号与朗读设置' },
-    { id: 'mi-fs',    kind: 'fs',    ic: '📝', nm: '切换字号', ds: '小 / 中 / 大 / 特大 四档' },
+    { id: 'mi-fs',    kind: 'fs',    ic: '<svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-file-text" xlink:href="#ic-file-text"/></svg>', nm: '切换字号', ds: '小 / 中 / 大 / 特大 四档' },
     { id: 'mi-theme', kind: 'theme', ic: '🌗', nm: '切换显示模式', ds: '明亮 / 夜间 / 高对比' },
-    { id: 'mi-help',  kind: 'help',  ic: '❓', nm: '帮助与说明', ds: '怎么用、遇到问题怎么办' },
-    { id: 'mi-board', kind: 'board', ic: '📈', nm: '管理者看板', ds: '全部居民用药明细与使用数据' }
+    { id: 'mi-help',  kind: 'help',  ic: '<svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-help-circle" xlink:href="#ic-help-circle"/></svg>', nm: '帮助与说明', ds: '怎么用、遇到问题怎么办' },
+    { id: 'mi-board', kind: 'board', ic: '<svg class="kb-ic" aria-hidden="true" focusable="false"><use href="#ic-trending-up" xlink:href="#ic-trending-up"/></svg>', nm: '管理者看板', ds: '全部居民用药明细与使用数据' }
   ];
 
   /** 渲染「更多」面板的入口列表（每次打开时重建，保证与当前登录态一致） */
