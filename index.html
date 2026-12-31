@@ -607,7 +607,7 @@
       pill.type = 'button';
       pill.textContent = '🔊 点一下开启语音';
       pill.setAttribute('aria-label', '开启语音播报');
-      pill.setAttribute('style', 'display:none;width:calc(100% - 24px);margin:8px 12px 0;font-size:17px;min-height:50px;border:0;border-radius:12px;background:#1565c0;color:#fff;box-sizing:border-box');
+      pill.setAttribute('style', 'display:none;width:calc(100% - 28px);max-width:520px;margin:10px auto 0;font-size:17px;min-height:50px;border:0;border-radius:999px;background:linear-gradient(135deg,#24857A 0%,#16605A 100%);color:#fff;box-shadow:0 6px 18px rgba(22,96,90,.25);box-sizing:border-box');
       pill.addEventListener('click', function () { unlock(); });
       var tb = document.querySelector('.topbar');
       if (tb && tb.parentNode) tb.parentNode.insertBefore(pill, tb.nextSibling);
@@ -1001,7 +1001,7 @@
           '.auth-gender-off{flex:1;min-height:54px;border-radius:14px;border:2px solid #ddd!important;background:#fff!important;color:#111!important;font-size:18px;font-weight:800;cursor:pointer;}',
           /* 排版优化：顶栏副标题手机隐藏防换行拥挤；底栏按钮文字不换行不重叠 */
           '@media (max-width:1023px){.topbar .logo .sub{display:none!important}.topbar .logo{font-size:1.02em;line-height:1.25}.tabbar button{white-space:nowrap;letter-spacing:0;padding:6px 1px}}',
-          '#kbHomePill{display:none;position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:10px;z-index:120;min-height:46px;padding:11px 18px;border:0;border-radius:24px;background:#08221E;color:#fff;font-size:16px;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer}',
+          '#kbHomePill{display:none;position:fixed;top:calc(var(--topbar-h,64px) + 8px);right:calc(10px + env(safe-area-inset-right,0px));z-index:120;min-height:46px;padding:11px 18px;border:0;border-radius:999px;background:var(--c-primary);color:#fff;font-size:16px;font-weight:800;box-shadow:var(--c-shadow-lg);cursor:pointer}',
           /* 服药提醒：手机端改为从顶部滑出的卡片（不再全屏遮挡），✕ 关闭在卡片右上角 */
           '@media (max-width:1023px){',
           '@keyframes kbRemDrop{from{transform:translateY(-105%)}to{transform:translateY(0)}}',
@@ -3379,7 +3379,7 @@ body.family-mode .simple-toggle-card { display: none !important; }
 .auth-x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:1px solid #e5e5e5;background:#fafafa;color:#999;font-size:18px;font-weight:800;cursor:pointer;z-index:10;display:flex;align-items:center;justify-content:center}
 #authMsg{margin-top:10px;min-height:22px;color:#d32f2f;font-size:15px;font-weight:600}
 /* ===== 返回键 / 快捷球 / 漏服提示条 ===== */
-#kbBackPill{display:none;position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:10px;z-index:120;min-height:46px;padding:11px 16px;border:0;border-radius:24px;background:#2b7de9;color:#fff;font-size:16px;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer}
+#kbBackPill{display:none;position:fixed;top:calc(var(--topbar-h,64px) + 8px);left:10px;z-index:120;min-height:46px;padding:11px 16px;border:0;border-radius:999px;background:var(--c-primary);color:#fff;font-size:16px;font-weight:800;box-shadow:var(--c-shadow-lg);cursor:pointer}
 #kbQuickFab{display:none;position:fixed;right:12px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:119;width:54px;height:54px;border-radius:50%;border:0;background:#f0a020;color:#fff;font-size:24px;box-shadow:0 6px 18px rgba(0,0,0,.32);cursor:pointer}
 /* v35 修复：矮屏手机上 ⚡ 面板「最上面几项看不见」
    根因：面板 bottom:158px 定位，但内有 12 项 x 48px ≈ 590px 高。
@@ -3762,6 +3762,110 @@ body.simple-mode #kbCockpit .cp-foot { display: none; }
 /* 超窄屏（<420px）：「更多」面板降为单列 */
 @media (max-width: 419px) {
   .more-list { grid-template-columns: 1fr; }
+}
+/* ==========================================================
+ * v45 视觉升级「纸感 · 编辑风」
+ * 参考：语林 LINGUA 的排版气质（衬线品牌字 / 轻边框 / 柔阴影 / 胶囊交互件）。
+ * 约束：不改字号档位（--fs-* 与三档大字不动）、不破坏 dark / contrast 三态
+ *       （dark 块覆盖了 --c-bg/--c-border/--c-shadow，本层 :root 只影响明亮态）、
+ *       不引入任何外部资源（CSP：font-src 'self'，仅用系统字体栈）。
+ * ========================================================== */
+:root {
+  --font-display: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
+  --c-bg: #F6F1E7;                       /* 纸感底色（比原 #FAF7F2 更暖半档） */
+  --c-border: #E9E1D2;                   /* 边框更轻一档 */
+  --c-shadow: 0 1px 2px rgba(31,41,51,.04), 0 6px 18px rgba(31,41,51,.06);
+  --c-shadow-lg: 0 2px 6px rgba(31,41,51,.05), 0 16px 36px rgba(31,41,51,.12);
+  /* 主色渐变整体加深半档：顶栏 / 主按钮 / 发送键共用，更沉稳 */
+  --grad-primary: linear-gradient(135deg, #1E6E60 0%, #124B44 100%);
+}
+
+/* ---------- 顶栏：衬线品牌字 + 更轻的工具键 ---------- */
+.topbar .logo { font-family: var(--font-display); letter-spacing: 1.5px; font-weight: 700; }
+.topbar .topbar-tools .icon-btn {
+  background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.28); border-radius: 999px;
+}
+
+/* ---------- 卡片：更轻的边界 + 标题尾随细线（编辑感） ---------- */
+.card { border-radius: 20px; }
+.card-title { letter-spacing: .3px; }
+.card-title::after {
+  content: ""; flex: 1 1 auto; min-width: 20px; height: 1px;
+  background: var(--c-border); margin-left: 8px;
+}
+
+/* ---------- 今日概览卡：数值在上、标签在下（修窄屏"近7天依从率"竖排字） ----------
+ * 根因：v19 触控热区统一时给 .ov-cell 加了 display:flex（默认 row），
+ * 数值 .v 与标签 .k 被挤成横排，窄屏下标签区只剩 1 字宽 → 一字一行。
+ * 这里显式改回纵向两行；≤460px 转 2×2，每格 ~190px 放得下 6 字标签。 */
+.ov-cell { flex-direction: column; gap: 2px; padding: 14px 6px; }
+.ov-cell .v { font-size: 1.35em; line-height: 1.15; }
+.ov-cell .k { font-size: .6em; letter-spacing: .5px; line-height: 1.35; }
+@media (max-width: 460px) {
+  .overview-card { grid-template-columns: repeat(2, 1fr); }
+  .overview-card .ov-cell:nth-child(2n) { border-right: 0; }
+  .overview-card .ov-cell:nth-child(-n+2) { border-bottom: 1px solid var(--c-border); }
+}
+
+/* ---------- 语音播报条：胶囊居中，锚定顶栏下沿（修压住顶栏标题） ---------- */
+.voice-state {
+  top: calc(var(--topbar-h, 64px) + 8px);
+  left: 50%; right: auto;
+  transform: translate(-50%, -140%);
+  width: max-content; max-width: min(92vw, 560px);
+  border-radius: 999px; padding: 9px 18px;
+  box-shadow: var(--c-shadow-lg);
+}
+.voice-state.show { transform: translate(-50%, 0); }
+
+/* ---------- 「← 返回」「⌂ 回首页」浮动键：分居顶栏下沿左右两端 ----------
+ * 原来两键同在 top:8px / left:10px：既压住顶栏标题，又互相重叠（实测截图确认）。
+ * 现分别锚定顶栏下沿左右两端，与居中的语音条互不重叠；配色统一为品牌主色。 */
+#kbBackPill { left: 10px; }
+#kbHomePill { left: auto; right: 10px; }
+
+/* ---------- 首页问候：衬线大字 + 更轻的左饰线 ---------- */
+.home-hero { border-left: 6px solid var(--c-primary); border-radius: 0 var(--radius) var(--radius) 0; }
+.hh-title { font-family: var(--font-display); font-size: 1.42em; font-weight: 700; letter-spacing: 1px; }
+
+/* ---------- 模式选择卡：两列并排、上下结构、压高度 ----------
+ * 关键：容器 flex row 下中文文字块可被压到 min-content（=单字宽）→ 一字一行竖排。
+ * 改为 column（图标在上、文字在下居中），主标题一行放得下，副文案两行收住。 */
+.mode-pick-title {
+  font-size: .82em; font-weight: 700; color: var(--c-text-sub);
+  letter-spacing: 2px; margin: 0 0 10px;
+}
+.mode-pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.mode-pick .simple-toggle {
+  min-width: 0; min-height: 118px; padding: 14px 12px;
+  flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; gap: 8px; font-size: 1em;
+}
+.simple-toggle { border-width: 1px; }
+.mode-pick .simple-toggle .s-tx { min-width: 0; }
+.simple-toggle .s-ic { font-size: 1.55em; }
+.simple-toggle .s-sub { font-size: .62em; opacity: .85; margin-top: 3px; }
+
+/* ---------- 底栏：毛玻璃 + 更从容的 8 项（color-mix 随主题自适应） ---------- */
+.tabbar {
+  border-top: 1px solid var(--c-border);
+  background: color-mix(in srgb, var(--c-bg-elev) 92%, transparent);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.tabbar button { font-size: .64em; letter-spacing: .5px; }
+
+/* ---------- 桌面（≥1024px）：模式卡与驾驶舱跨全宽（修右列挤压竖排）；
+ * 侧栏品牌标题衬线化、不再折成三行（类名是 .sb-t，非 .logo；
+ * 248px 侧栏减 logo 44px 与间距后文本区约 182px，0.88em × 9 字符实测可容） ---------- */
+@media (min-width: 1024px) {
+  #tab-home.tab-on > .simple-toggle-card,
+  #tab-home.tab-on > .cockpit { grid-column: 1 / -1; }
+  .sidebar .sb-t {
+    white-space: nowrap; font-size: .88em;
+    font-family: var(--font-display); letter-spacing: .5px;
+  }
+  .sidebar .sb-s { white-space: nowrap; }
+  .mode-pick .simple-toggle { min-height: 104px; }
 }
 </style>
 <script>
@@ -10727,6 +10831,7 @@ EMC.Care = (function () {
       root.style.setProperty('--kb', kb + 'px');
       setKeyboardState(kb > 80, kb);
       measureTabbar();
+      measureTopbar();
       scrollChatToBottom(false);
     }
     function setKeyboardState(up, kb) {
@@ -10748,6 +10853,22 @@ EMC.Care = (function () {
       if (!t) return;
       var h = Math.round(t.getBoundingClientRect().height);
       if (h > 0) document.documentElement.style.setProperty('--tabh', h + 'px');
+    }
+    /* v45：实测顶栏高度写入 --topbar-h —— 语音播报条 / 「← 返回」「⌂ 回首页」
+     * 浮动键都锚定它。移动端顶栏 flex-wrap 换行后高度 >70px，
+     * 原来写死 top:70px / top:8px 会压住顶栏标题（实测截图确认）。
+     * ResizeObserver 覆盖换行、字号切换、横竖屏等一切高度变化。 */
+    function measureTopbar() {
+      var t = document.querySelector('.topbar');
+      if (!t) return;
+      var h = Math.round(t.getBoundingClientRect().height);
+      if (h > 0) document.documentElement.style.setProperty('--topbar-h', h + 'px');
+    }
+    if (window.ResizeObserver) {
+      try {
+        var tbEl = document.querySelector('.topbar');
+        if (tbEl) new ResizeObserver(measureTopbar).observe(tbEl);
+      } catch (e) { /* ignore */ }
     }
 
     /* ---------- P1-10：聊天区滚动定位（发送后/窗口变化自动滚到底） ---------- */
@@ -11482,7 +11603,10 @@ EMC.Care = (function () {
     var hp = $id('kbHomePill');
     if (hp) {
       hp.style.display = (mob && (S.tab !== 'home' || document.body.classList.contains('simple-mode') || document.body.classList.contains('family-mode'))) ? 'block' : 'none';
-      hp.style.left = showBk ? '122px' : '10px';
+      /* v45：回首页键固定右上（right 由样式表控制），不再动态设 left——
+       * 原来紧挨返回键的 left:122px 会与样式表的 right 叠加，
+       * 把按钮横向拉满成半屏宽（实测截图确认）。 */
+      hp.style.left = '';
     }
     var fab = $id('kbQuickFab');
     if (fab) fab.style.display = mob ? 'block' : 'none';
