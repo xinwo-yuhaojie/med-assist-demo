@@ -1953,7 +1953,7 @@ body.family-mode .simple-toggle-card{display:none !important;}
 .auth-x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:1px solid #e5e5e5;background:#fafafa;color:#999;font-size:18px;font-weight:800;cursor:pointer;z-index:10;display:flex;align-items:center;justify-content:center}
 #authMsg{margin-top:10px;min-height:22px;color:#d32f2f;font-size:15px;font-weight:600}
 #kbBackPill{display:none;position:fixed;bottom:calc(var(--tabh,64px) + var(--sab,0px) + 12px);left:10px;z-index:120;min-height:46px;padding:11px 16px;border:0;border-radius:999px;background:var(--c-primary);color:#fff;font-size:16px;font-weight:800;box-shadow:var(--c-shadow-lg);cursor:pointer}
-#kbQuickFab{display:none;position:fixed;right:12px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:119;width:54px;height:54px;border-radius:50%;border:0;background:#f0a020;color:#fff;font-size:24px;box-shadow:0 6px 18px rgba(0,0,0,.32);cursor:pointer}
+#kbQuickFab{display:none;position:fixed;right:12px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:55;/* v55 P1：低于 .mask(60)，弹窗打开时不再压住选项 */width:54px;height:54px;border-radius:50%;border:0;background:#f0a020;color:#fff;font-size:24px;box-shadow:0 6px 18px rgba(0,0,0,.32);cursor:pointer}
 #kbQuickPanel{display:none;position:fixed;right:10px;bottom:calc(158px + env(safe-area-inset-bottom,0px));z-index:119;background:#fff;border-radius:16px;box-shadow:0 10px 34px rgba(0,0,0,.3);padding:8px;width:210px;max-width:calc(100vw - 20px);max-height:calc(100vh - 158px - 12px - env(safe-area-inset-bottom,0px) - env(safe-area-inset-top,0px));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
 #kbQuickPanel::-webkit-scrollbar{width:5px}
 #kbQuickPanel::-webkit-scrollbar-thumb{background:#c9d4d1;border-radius:9px}
@@ -2015,6 +2015,23 @@ body.simple-mode #simplePlan{font-size:1.05em;}
 .about-sec summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;}
 .about-sec summary::marker{color:var(--c-accent);}
 .about-sec .small{margin-top:6px;line-height:1.75;}
+/* ---------- v55 P1：聊天页 / 子页视觉对齐「纸感·编辑风」 ----------
+   首页在 v45 升级了衬线标题、20px 圆角、轻边界；聊天区与部分组件仍是 v6
+   时代的 18px 硬角与浅 elev 底，跳页时落差明显。这里统一到同一套语言。 */
+.chat-scroll{background:var(--c-bg);border-radius:20px;}
+.msg .avatar{border-radius:14px;}
+.bubble{border-radius:18px 18px 18px 6px;}
+.msg.user .bubble{border-radius:18px 18px 6px 18px;}
+.bubble .intent{font-family:var(--font-display);letter-spacing:.3px;}
+.composer input,.composer .mic,.composer .send{border-radius:16px;}
+.composer .send{background:var(--grad-primary);border-color:var(--c-primary);}
+/* 空状态：从一行灰字升级为「老人能看懂」的带图标虚线纸卡（所有页共用 .empty） */
+.empty{text-align:center;color:var(--c-text-sub);font-size:.95em;line-height:1.65;padding:22px 14px;margin:6px 0;background:var(--c-bg);border:1.5px dashed var(--c-border);border-radius:16px;}
+.empty::before{content:"📋";display:block;font-size:1.9em;line-height:1.25;margin-bottom:6px;}
+/* 朗读音色选择：窄屏 2×2 排布（原 4 个挤一行，老人易误点），选中态带勾选 */
+#ucVoice{flex-wrap:wrap;}
+#ucVoice .theme-opt{flex:1 1 130px;min-height:52px;position:relative;}
+#ucVoice .theme-opt.on::after{content:"✓";position:absolute;top:2px;right:8px;font-size:.6em;font-weight:800;}
 .home-ov{gap:10px;}
 body.simple-mode .more-item{font-size:.95em;}
 .help-body{font-size:.95em;line-height:1.9;}
@@ -5555,7 +5572,7 @@ EMC.Engine = (function () {
       var callName = name + (gnd === '女' ? '阿姨' : (gnd === '男' ? '伯伯' : ''));
       L.push('用户称呼：' + name + '（' + [gnd, age ? age + '岁' : ''].filter(Boolean).join('，') + '）。回答时请始终称呼用户为「' + callName + '」，不要直呼全名。');
     }
-    L.push('老人可能用方言提问（您能听懂方言），但您必须始终用普通话回答与朗读，不要模仿方言用词。');
+    L.push('老人可能用方言口音提问（您能听懂方言），但回答文字必须始终用普通话亲和口语化表达，不要模仿方言用词；朗读音色由系统按方言设置处理。');
     if (cond.length) L.push('慢病档案：' + cond.join('、') + '。');
     if (meds.length) L.push('当前用药：' + meds.join('；') + '。');
  
@@ -13376,7 +13393,7 @@ next.names.map(function (n) { return esc(n.name) + '（' + esc(n.dose) + '）'; 
         '<input type="range" id="ucRate" min="0.6" max="1.2" step="0.05" value="' + (S.settings.ttsRate || 0.9) + '"></div>' +
       '<div class="form-row"><label>播报音量（小　<span id="ucVolV"></span>　大）</label>' +
         '<input type="range" id="ucVol" min="0.3" max="1" step="0.1" value="' + (typeof S.settings.ttsVolume === 'number' ? S.settings.ttsVolume : 1) + '"></div>' +
-      '<div class="form-row"><label>播报音色（云端语音用；失败时自动改用手机自带）</label>' +
+      '<div class="form-row"><label>朗读音色（点一下即试听；失败时自动改用手机自带）</label>' +
         '<div class="theme-row" id="ucVoice">' +
         (V.ttsVoiceList ? V.ttsVoiceList().map(function (v) {
           return '<button class="theme-opt' + (V.normalizeTtsVoice(S.settings.ttsVoice) === v.id ? ' on' : '') + '" data-vv="' + v.id + '">' + esc(v.label) + '</button>';
@@ -13396,11 +13413,11 @@ next.names.map(function (n) { return esc(n.name) + '（' + esc(n.dose) + '）'; 
         '<input type="checkbox" id="ucCloud" ' + (S.settings.cloudVoice === true ? 'checked' : '') + '></label></div>' +
       '<div class="notice-family" id="ucCloudTip">已开启时，播报由服务器代为合成（密钥不下发到本机，会产生少量接口费用）；关闭后改用手机自带语音，部分国产手机可能没声音。点上方「🔊 测一下能不能说话」可现场自检。</div>' +
  
-      '<div class="form-row"><label class="switch-row">识别到方言时，用方言回答（四川话、粤语、闽南话等）' +
+      '<div class="form-row"><label class="switch-row">家乡话朗读音色（仅 TTS 音色；回答文字始终普通话）' +
         '<input type="checkbox" id="ucDialect" ' + (S.settings.dialectFollow !== false ? 'checked' : '') + '></label></div>' +
- 
-      '<div class="notice-family" id="ucDialectTip">开启后，您用方言说话，智能体就用同一种方言念回答；听不出方言时自动用普通话。文字始终是普通话，不影响阅读。当前支持：四川话、粤话、闽南话、上海话、北京话、南京话、陕西话、天津话、客家话（汕尾话）、潮汕话。' +
-        '<b id="ucDialectWarn" style="display:none;color:#b26a00">　注意：需开启上方「使用云端语音」方言才有效；关闭云端语音后会自动改用手机自带语音，没有方言效果。</b></div>' +
+
+      '<div class="notice-family" id="ucDialectTip">开启后，您用方言口音提问时，系统会用对应的家乡话音色朗读普通话回答；听不出方言时自动用普通话音色。回答文字始终是普通话亲和口语化表达，不模仿方言用词。当前支持 10 种方言音色：四川话、粤语、闽南话、上海话、北京话、南京话、陕西话、天津话、客家话（汕尾话）、潮汕话。' +
+        '<b id="ucDialectWarn" style="display:none;color:#b26a00">　注意：需开启上方「使用云端语音」方言音色才有效；关闭云端语音后会自动改用手机自带语音，没有方言音色效果。</b></div>' +
       '<div class="card-title" style="margin-top:10px">家属联系人</div>' +
       '<div id="ucFam">' + fam + '</div>' +
       '<div class="notice-family">家人可在任意设备打开本应用，用您的账号密码登录，即可查看您的用药、健康与风险记录。</div>' +
@@ -13540,8 +13557,8 @@ next.names.map(function (n) { return esc(n.name) + '（' + esc(n.dose) + '）'; 
           if (!e.target.checked) { try { V.resetDialect(); } catch (e2) {} }
           store.setSettings(S.settings);
           toast(e.target.checked
-            ? '已开启方言回答：您说方言，就用方言念回答'
-            : '已关闭方言回答：统一用您选择的音色朗读');
+            ? '已开启家乡话朗读音色：回答文字始终普通话'
+            : '已关闭家乡话朗读音色：统一用所选音色朗读');
         });
  
         try {
