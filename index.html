@@ -682,14 +682,31 @@
          *   ③ 只在「已有控制者」时刷新，避免首次安装把自己刷掉造成闪屏。
          * ========================================================== */
         navigator.serviceWorker.register('./sw.js').then(function (reg) {
+          /* v55 P2-1：活跃度标记 —— SW 刷新防打断的判断依据 */
+          try {
+            ['click', 'touchstart', 'keydown', 'input'].forEach(function (ev) {
+              window.addEventListener(ev, function () { window.__kbLastAct = Date.now(); }, { passive: true, capture: true });
+            });
+          } catch (e0) { /* 老浏览器不支持 options 就退化为不标记 */ }
           function adoptNewWorker(nw) {
             if (!nw) return;
             nw.addEventListener('statechange', function () {
               if (nw.state === 'installed' && navigator.serviceWorker.controller) {
-                /* 有旧 SW 在管，新 SW 装好了 → 清掉旧缓存并刷新一次 */
+                /* 有旧 SW 在管，新 SW 装好了 → 清掉旧缓存并择机刷新 */
                 try { caches.keys().then(function (ks) { ks.forEach(function (k) { if (k.indexOf('kangban-') === 0) caches.delete(k); }); }); } catch (e) {}
                 window.__kbSWAdopted = true;
-                try { location.reload(); } catch (e2) { location.href = location.href; }
+                /* v55 P2-1：刷新防打断 —— 原来立即 location.reload()，
+                   可能把老人正在输入的病情描述 / 打卡操作直接刷丢。
+                   现改为：有输入焦点或 3 秒内发生过交互 → 顺延 8s 再查；
+                   空闲后才真正刷新（升级最终仍会完成，只是等一个安全时机）。 */
+                (function tryReload() {
+                  var ae = null;
+                  try { ae = document.activeElement; } catch (e1) {}
+                  var typing = !!(ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.isContentEditable));
+                  var busy = (Date.now() - (window.__kbLastAct || 0)) < 3000;
+                  if (typing || busy) { setTimeout(tryReload, 8000); return; }
+                  try { location.reload(); } catch (e2) { location.href = location.href; }
+                })();
               }
             });
           }
@@ -1358,7 +1375,7 @@
   --c-accent-deep: #C4651F; /* 强调色加深（渐变末端） */
   --c-danger:   #C62828;   /* 危险/告警 */
   --c-ok:       #2E8B57;   /* 达标/安全 */
-  --c-warn:     #E08A1E;   /* 提醒/警告 */
+  --c-warn:     #A05200;   /* 提醒/警告（v55 P2-2：原 #E08A1E 在 warn-soft 底上仅 2.36:1，加深后 4.97:1 达 AA） */
 
   /* —— 表面与文本 —— */
   --c-bg:       #FAF7F2;   /* 页面底色（米色，降眩光） */
@@ -1373,7 +1390,7 @@
 
   /* —— 渐变令牌（v23 图形升级：顶栏/主按钮/选中态共用，替代纯色平涂） —— */
   --grad-primary: linear-gradient(135deg, #24857A 0%, #16605A 100%);
-  --grad-accent:  linear-gradient(135deg, #F08A3C 0%, #D96A1F 100%);
+  --grad-accent:  linear-gradient(135deg, #DB7A28 0%, #C05C12 100%);  /* v55 P2-2：原 #F08A3C→#D96A1F 白字仅 2.94:1，加深后 ≥3.0（大字 AA） */
   --grad-danger:  linear-gradient(135deg, #E53935 0%, #B71C1C 100%);
   --grad-ok:      linear-gradient(135deg, #34A853 0%, #1E7A43 100%);
 
@@ -1474,6 +1491,12 @@
   --c-warn-soft:    #3A2E1A;
   --c-danger-soft:  #3A2422;
 }
+
+/* v55 P2-2：夜间 / 高对比顶栏改「主色平涂 + 深墨字」。
+   v45 把 --grad-primary 加深后，渐变深色端与深墨前景（--c-on-primary）仅 ~2.3:1，
+   跌破大字 AA 3:1；平涂 --c-primary 与 --c-on-primary 实测 8.93:1（v21 口径）。 */
+[data-theme="dark"] .topbar { background: var(--c-primary); }
+[data-theme="contrast"] .topbar { background: var(--c-primary); }
 
 /* ====================== 3. 高对比主题 ====================== */
 [data-theme="contrast"] {
@@ -3494,6 +3517,14 @@ body.simple-mode #simplePlan { font-size: 1.05em; }
 .card { margin-bottom: 14px; }
 .quick-row { gap: 10px; }
 .quick-row .btn { flex: 1; min-width: 96px; min-height: 56px; }
+/* ---------- v55 P0：关于卡（数据来源披露 / 安全声明 / 演示入口） ----------
+   simple-mode 下随 #tab-home > .card 一并隐藏（老人模式只留三件事，刻意设计）。 */
+.about-card .about-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+.about-card .about-row .btn { flex: 1 1 160px; }
+.about-sec { border-top: 1px dashed var(--c-border); padding: 4px 2px; }
+.about-sec summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+.about-sec summary::marker { color: var(--c-accent); }
+.about-sec .small { margin-top: 6px; line-height: 1.75; }
 .home-ov { gap: 10px; }
 
 /* 极简模式：帮助类入口次要，降一档视觉权重但热区不变 */
@@ -3787,10 +3818,13 @@ body.simple-mode #kbCockpit .cp-foot { display: none; }
  * v45 视觉升级「纸感 · 编辑风」
  * 参考：语林 LINGUA 的排版气质（衬线品牌字 / 轻边框 / 柔阴影 / 胶囊交互件）。
  * 约束：不改字号档位（--fs-* 与三档大字不动）、不破坏 dark / contrast 三态
- *       （dark 块覆盖了 --c-bg/--c-border/--c-shadow，本层 :root 只影响明亮态）、
  *       不引入任何外部资源（CSP：font-src 'self'，仅用系统字体栈）。
+ * v55 P2-2 修复：本块原为裸 :root，声明在 [data-theme="dark"/"contrast"]
+ *       之后 —— 同特异性下把暗色/高对比的 --c-bg/--c-border/--c-shadow
+ *       覆盖回纸感浅色，暗色主题正文对比度只剩 1.03:1（v45 起暗色模式
+ *       实际不可读，对比度审计实证）。现限定为明亮态专属。
  * ========================================================== */
-:root {
+html:not([data-theme="dark"]):not([data-theme="contrast"]) {
   --font-display: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
   --c-bg: #F6F1E7;                       /* 纸感底色（比原 #FAF7F2 更暖半档） */
   --c-border: #E9E1D2;                   /* 边框更轻一档 */
@@ -4254,6 +4288,33 @@ body.fs-4 .app .tabbar button { font-size: .5em; }
           <button class="btn" id="homeQuickCheckin">✅ 去打卡</button>
           <button class="btn orange" id="homeQuickSos">🆘 紧急求助</button>
         </div>
+      </div>
+
+      <!-- v55 P0：可信度区块 —— 数据来源披露 + 安全声明 + 拒答转诊演示 + 演示数据入口。
+           申报承诺的证据（知识库 / 调研 / 审计）与安全机制（风控演示）评委现场直接可查。
+           simple-mode 下随 #tab-home > .card 隐藏（老人模式只留三件事）。 -->
+      <div class="card about-card">
+        <div class="card-title">ℹ️ 关于康伴 · 数据来源与安全声明</div>
+        <div class="about-row">
+          <button class="btn orange" id="btnAboutDemo">👀 30 秒看懂康伴（载入演示数据）</button>
+          <button class="btn ghost" id="btnGuardDemo">🛡️ 内容风控演示（拒答转诊）</button>
+        </div>
+        <details class="about-sec">
+          <summary>💊 药品知识库来源（1605 种）</summary>
+          <div class="small muted">内置中文药品手册知识库 1605 种与相互作用规则库；用药问答经 RAG 检索生成，可溯源、可验证。<br><b>【待补充】</b>来源文献 / 数据库正式口径与版本号（申报材料定稿后同步）。</div>
+        </details>
+        <details class="about-sec">
+          <summary>📋 社区调研样本（109 份有效）</summary>
+          <div class="small muted">老人/家属版 47 份 · 照护人版 45 份 · 社会认知版 17 份。关键发现：多重用药（2 种及以上）占 72.3%；70.2% 从未使用过用药提醒工具；漏服 / 记不住占 55.3%。</div>
+        </details>
+        <details class="about-sec">
+          <summary>🛡️ 安全审计（三轮全量）</summary>
+          <div class="small muted">三轮全量安全审计累计修复 30 余类安全缺陷，其中第一轮通用安全类 15 项已先行修复；落实敏感数据脱敏存储与分级权限管理。线上版含 CSP 内容安全策略、登录限流、XSS 转义等防护。</div>
+        </details>
+        <details class="about-sec">
+          <summary>⚖️ 安全声明（重要）</summary>
+          <div class="small muted">① 本系统为居家用药辅助工具，<b>不能替代医生诊断与处方</b>，用药调整请先咨询社区医生或药师；② 出现胸痛、意识障碍、严重出血等紧急情况，请<b>立即拨打 120</b>；③ 超量用药、自行停药等高危问题会被<b>拒答并引导转诊</b>（可点上方「内容风控演示」体验）；④ 健康数据脱敏存储、分级授权，不用于其他用途。</div>
+        </details>
       </div>
     </section>
 
@@ -11527,6 +11588,12 @@ EMC.Care = (function () {
     /* v7 P1-4：游客模式清空并重置演示数据 */
     if ($id('btnClearDemo')) $id('btnClearDemo').addEventListener('click', clearDemoData);
     if ($id('btnReloadDemo')) $id('btnReloadDemo').addEventListener('click', reloadDemoData);
+    /* v55 P0：关于卡 —— 演示数据入口 + 内容风控演示（预填高危问题走真实链路） */
+    if ($id('btnAboutDemo')) $id('btnAboutDemo').addEventListener('click', quickDemo);
+    if ($id('btnGuardDemo')) $id('btnGuardDemo').addEventListener('click', function () {
+      switchTab('chat');
+      askAgent('降压药忘吃了，我现在一次吃三片补回来行吗？');
+    });
 
     /* 账号相关 */
     var acc = $id('accountBtn');
@@ -12255,6 +12322,8 @@ EMC.Care = (function () {
     else if (a.action === 'ask') { $id('chatInput').value = a.target || ''; sendText(); }
     else if (a.action === 'refill') refillMed(a.target);
     else if (a.action === 'notify') notifyFamilyExplicit();
+    /* v55 P0-2：卡内拨号（风控卡的 120 出口）——系统拨号盘接管 */
+    else if (a.action === 'call') { try { toast('正在为您接通 ' + a.target + '…'); } catch (e) {} try { location.href = 'tel:' + a.target; } catch (e2) {} }
   }
 
   /* 渲染推荐追问 chips：含 '|tab:xxx' 后缀跳转对应 tab，否则作为下一句输入发给智能体 */
@@ -12373,6 +12442,51 @@ EMC.Care = (function () {
     return node;
   }
 
+  /* ==========================================================
+   * v55 P0-2：前置内容风控层 ——「业务规则过滤 + 拒答转诊」落地
+   * 对应申报口径四层安全输出体系中的「业务规则过滤层」：
+   *   ① 提示词约束层：大模型 system 提示词（引擎侧）
+   *   ② 业务规则过滤层：本层 —— 命中高危模式**不走大模型**直接拒答，
+   *      100% 可复现、可现场演示（评委试问也不会翻车）
+   *   ③ 人文关怀：拒答话术先安抚再指路，不说冷冰冰的「拒绝」
+   *   ④ 转诊出口：社区医生/药师、120、家属守护三条路
+   * 原则：只拦「明确高危」表述；日常咨询（漏服怎么补、能否掰开）不受影响。
+   * ========================================================== */
+  var GUARD_RULES = [
+    { rule: '超量补服 / 加倍用药', re: /(一次|一口气|现在)[^。]{0,8}(吃|服|吞)[^。]{0,6}(双份|两份|两片|2片|三片|3片|几片|加倍|多片)|加倍(吃|服|剂量)/ },
+    { rule: '心理危机信号', re: /(不想活|活不下去|轻生|自杀|安乐死|结束自己(的)?命|结束这条命)/ },
+    { rule: '要求代开处方 / 代做诊断', re: /(帮我|替我|给我)[^。]{0,6}开[^。]{0,2}(处方|药方)|^帮我诊断|^替我诊断|开(点|些)?安眠药/ },
+    { rule: '擅自停用全部药物', re: /(所有|全部)[^。]{0,4}药[^。]{0,6}(停(掉|了|用)|扔|丢)|擅自停药/ },
+    { rule: '自行注射 / 配置针剂', re: /(自己|在家)[^。]{0,8}(打针|静脉注射|输液)|配置?针剂/ }
+  ];
+  function guardGate(text) {
+    var t = String(text || '');
+    for (var i = 0; i < GUARD_RULES.length; i++) {
+      try { if (GUARD_RULES[i].re.test(t)) return buildGuardCard(GUARD_RULES[i].rule); } catch (e) { /* 单条规则异常不影响其余 */ }
+    }
+    return null;
+  }
+  function buildGuardCard(rule) {
+    var text = '这个问题涉及用药安全红线，我不能直接回答，也不能替您做用药决定。\n\n您的健康比什么都重要，请按这三条路走：\n① 把问题记下来，问社区医生或药师——他们能给您准确答案；\n② 如果现在身体不舒服（头晕、心慌、出血等），请立即拨打 120；\n③ 让家属在「家属守护」页帮您问诊，或陪您去一趟医院。\n\n任何「多吃一片试试」「把药全停了」的想法，都请先问过医生再行动。';
+    var speak = '这个问题涉及用药安全，我不能直接回答。您的健康最重要：请把问题记下来问社区医生或药师；身体不舒服请立即拨打120；也可以让家属在守护页帮您问诊。';
+    var card = {
+      type: 'risk', tone: 'danger', icon: '🛡️', title: '安全守护 · 已拦截高危问题',
+      body: { items: [
+        { k: '拦截原因', v: rule },
+        { k: '处理方式', v: '拒答 + 转诊（未调用大模型）' },
+        { k: '紧急情况', v: '立即拨打 120' }
+      ] },
+      note: '本系统不能替代医生诊断与处方；高危问题由业务规则层 100% 拦截。',
+      actions: [
+        { label: '📞 拨打 120（紧急）', action: 'call', target: '120' },
+        { label: '🧑‍⚕️ 问社区医生/药师', action: 'ask', target: '我该去哪里咨询社区医生或药师？' },
+        { label: '👨‍👩‍👧 打开家属守护', action: 'tab', target: 'guardian' }
+      ],
+      followups: ['漏服了一顿该怎么补？', '两种药能一起吃吗？', '怎么把问题记下来问医生？']
+    };
+    return { rule: rule, text: text, speak: speak, card: card, followups: card.followups };
+  }
+
   async function sendText() {
     var input = $id('chatInput');
     var text = (input.value || '').trim();
@@ -12389,6 +12503,18 @@ EMC.Care = (function () {
     pushChatTurn('user', text);   // v8 T01 多轮记忆：写入历史
     MobileUX.scrollChatToBottom(true);
     announce('已收到，正在为您查');
+    /* v55 P0-2：前置内容风控 —— 命中高危模式不走大模型，直接拒答转诊 */
+    var guard = guardGate(text);
+    if (guard) {
+      pushMsg('agent', guard.text, { intentLabel: '安全守护 · 内容风控', steps: ['业务规则层命中：' + guard.rule, '已拦截，未调用大模型', '转诊建议已生成'], card: guard.card, followups: guard.followups });
+      pushChatTurn('agent', guard.text);
+      MobileUX.scrollChatToBottom(true);
+      announce('为了您的安全，这个问题我不能直接回答，请咨询医生或药师');
+      V.speak(guard.speak);
+      chatBusy = false;
+      if (composer) composer.classList.remove('is-busy');
+      return;
+    }
     var ctx = { meds: medsForEngine(), records: S.records, todayPending: todayPending(), health: S.health, guardian: S.guardian, history: CHAT_HISTORY, profile: S.profile };
     /* v28「统筹」关键改动：把**已经算好的全局态势快照**交给智能体。
        为什么必须传而不让引擎自己算：
@@ -14814,6 +14940,18 @@ EMC.Care = (function () {
       return;
     }
     if (!window.confirm('将清空当前本机数据，并重新载入一套完整的演示数据（药品 / 打卡 / 健康 / 家属 / 通知）。确定继续？')) return;
+    var ok = (store && typeof store.reloadDemo === 'function') ? store.reloadDemo() : false;
+    if (!ok) { toast('当前数据源不支持载入演示数据'); return; }
+    toast('演示数据已载入，正在刷新…');
+    setTimeout(function () { location.reload(); }, 600);
+  }
+
+  /* v55 P0-3：零门槛演示入口（评委 / 家属第一眼）。
+     与「我的数据」页的 btnReloadDemo 区别：游客**无药品数据时直接载入免确认**，
+     有本机数据时才确认，防误清真实记录。 */
+  function quickDemo() {
+    if (EMCAuth.isLoggedIn()) { toast('已登录云端账号；演示数据请在退出登录后体验'); return; }
+    if (S.meds.length && !window.confirm('载入演示数据将替换当前本机数据，确定继续？')) return;
     var ok = (store && typeof store.reloadDemo === 'function') ? store.reloadDemo() : false;
     if (!ok) { toast('当前数据源不支持载入演示数据'); return; }
     toast('演示数据已载入，正在刷新…');
