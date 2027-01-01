@@ -2178,9 +2178,11 @@ body.fs-4 { --fs: 33px; }
 /* v34：#sosFloat 样式已随按钮移除（它固定在右下角，与快捷按钮重叠） */
 /* 轻提示 toast */
 .toast {
-  position: fixed; left: 50%; top: 76px; transform: translateX(-50%) translateY(-12px);
+  position: fixed; left: 50%; top: calc(var(--topbar-h, 64px) + 76px); transform: translateX(-50%) translateY(-12px);
   background: rgba(31, 41, 51, .92); color: #fff; padding: 10px 18px; border-radius: var(--radius);
-  font-size: .85em; z-index: 80; opacity: 0;
+  /* v54.2：字号封顶 16px——fs-4 下 .85em 会膨胀到 28px，与语音播报条撞在一起（用户截图实证）；
+     封顶后 toast 几何恒定，topbar+76 起步刚好让开语音条（topbar+8 ~ topbar+64），任何字号都不叠 */
+  font-size: min(.85em, 16px); z-index: 80; opacity: 0;
   /* v21 P2-2：Toast 滑入 160ms → 用 --dur-fast 上浮一档，仍在 240ms 红线内 */
   transition: opacity var(--dur) var(--ease), transform var(--dur-fast) var(--ease);
   max-width: 86%;
@@ -2248,7 +2250,10 @@ body.fs-4 { --fs: 33px; }
   position: fixed; left: 0; right: 0; top: 70px; z-index: 36;
   background: linear-gradient(90deg, var(--c-primary), #1577C2);
   color: #fff; text-align: center; padding: 10px 12px;
-  font-size: .92em; font-weight: 700; letter-spacing: .5px;
+  /* v54.2：字号封顶 17px——fs-4 下 .92em≈30px 会把播报条挤成两三行的巨块，
+     并把「■ 停止」挤到下一行，与 toast 互相叠压（用户截图实证）。
+     封顶后单行高度恒定 ≈56px（含停止键 36px），任何字号档都不再膨胀。 */
+  font-size: min(.92em, 17px); font-weight: 700; letter-spacing: .5px;
   box-shadow: var(--c-shadow);
   transform: translateY(-120%); opacity: 0;
   /* v10 S-05：隐藏态同时屏蔽可见性与命中测试，避免透明的 0~58px 全宽条
@@ -2978,7 +2983,11 @@ html { overflow-x: hidden; }
 }
 .entry-badge {
   font-size: .66em; font-weight: 800; padding: 2px 10px; border-radius: 999px;
-  background: var(--c-accent); color: #1A1A1A; white-space: nowrap;
+  background: var(--c-accent); color: #1A1A1A;
+  /* v54.2：允许徽章换行并限制最大宽度——大字号下标题占满一行时，
+   * 徽章自动换到下一行行首，绝不再弹出卡片右边界（用户截图确认）。 */
+  white-space: normal; max-width: 100%;
+  display: inline-block; line-height: 1.5;
 }
 .entry-badge.b-ok { background: var(--c-ok-soft); color: var(--c-ok); border: 1px solid var(--c-ok); }
 .entry-badge.b-warn { background: var(--c-warn-soft); color: var(--c-warn); border: 1px solid var(--c-warn); }
@@ -4111,7 +4120,7 @@ body.fs-4 .app .tabbar button { font-size: .5em; }
   <div class="overview-card" id="overviewCard"></div>
 
   <!-- 语音播报状态条（默认隐藏，由 app.js 控制） -->
-  <div class="voice-state" id="voiceState">🔊 正在为您播报…<button id="btnStopSpeak" title="停止朗读">■ 停止</button></div>
+  <div class="voice-state" id="voiceState">正在为您播报…<button id="btnStopSpeak" title="停止朗读">■ 停止</button></div>
 
   <!-- v26：首次使用向导（第一次打开时主动带路；⚡面板与用户中心也可再次打开） -->
   <div id="kbWiz" class="wiz-mask" style="display:none" role="dialog" aria-modal="true" aria-label="第一次使用引导">
@@ -11869,6 +11878,9 @@ EMC.Care = (function () {
       /* v54：两键都在左下并排（返回键右侧 54px）；聊天页隐藏避免压输入框 */
       hp.style.left = showBkFinal ? '106px' : '10px';   /* 返回键宽约 88px + 8px 间距 */
     }
+    /* v54.2：切页后清掉聊天页「回到最新」残留，避免圆钮压在首页/守护卡角上 */
+    var tl = $id('toLatest');
+    if (tl && S.tab !== 'chat') tl.classList.remove('show');
     var fab = $id('kbQuickFab');
     if (fab) fab.style.display = mob ? 'block' : 'none';
   }
