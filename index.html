@@ -1125,7 +1125,7 @@
 <title>康伴 · 老年慢性病智能用药辅助智能体</title>
 <meta name="description" content="面向老年慢性病患者的适老化智能用药辅助智能体：语音交互、用药提醒、慢病知识答疑、用药风险筛查、健康档案、家属守护与用药行为数据汇总。">
 <style id="app-css">:root{--c-primary:#1F7A6B;--c-primary-deep:#16605A;--c-accent:#E07A2F;--c-accent-deep:#C4651F;--c-danger:#C62828;--c-ok:#2E8B57;--c-warn:#A05200;--c-bg:#FAF7F2;--c-bg-elev:#FFFFFF;--c-text:#1A1A1A;--c-text-sub:#4A5561;--c-on-primary:#FFFFFF;--grad-primary:linear-gradient(135deg,#24857A 0%,#16605A 100%);--grad-accent:linear-gradient(135deg,#DB7A28 0%,#C05C12 100%);--grad-danger:linear-gradient(135deg,#E53935 0%,#B71C1C 100%);--grad-ok:linear-gradient(135deg,#34A853 0%,#1E7A43 100%);--c-border:#E4DDD0;--c-shadow:0 1px 2px rgba(31,41,51,.05),0 4px 14px rgba(31,41,51,.07);--c-shadow-lg:0 2px 6px rgba(31,41,51,.06),0 14px 34px rgba(31,41,51,.13);--c-p1:#1F7A6B;--c-p2:#E07A2F;--c-p3:#2E8B57;--c-p4:#C62828;--c-p5:#7A5AA8;--c-p6:#1F9AA8;--c-p7:#C99A2E;--c-p8:#D983A0;--c-primary-soft:#E3F1EE;--c-accent-soft:#FBE9DA;--c-ok-soft:#E6F4EC;--c-warn-soft:#FCEFD9;--c-danger-soft:#FBE7E5;--fs-body:22px;--fs-title:30px;--fs-btn:22px;--fs-small:18px;--fs-display:34px;--fs:var(--fs-body);--lh:1.8;--sat:env(safe-area-inset-top,0px);--sar:env(safe-area-inset-right,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--kb:0px;--vvh:100vh;--tabh:64px;--radius:18px;--radius-lg:24px;--tap:48px;--dur-fast:120ms;--dur:200ms;--ease:cubic-bezier(.2,.8,.2,1);--motion:var(--dur);--ink:var(--c-text);--ink-2:var(--c-text-sub);--ink-3:var(--c-text-sub);--brand:var(--c-primary);--brand-2:var(--c-primary-soft);--accent:var(--c-accent);--accent-2:var(--c-accent-soft);--ok:var(--c-ok);--warn:var(--c-warn);--danger:var(--c-danger);--bg:var(--c-bg);--card:var(--c-bg-elev);--line:var(--c-border);--shadow:var(--c-shadow);}
-[data-theme="dark"]{--c-primary:#5FD0BC;--c-accent:#E07A2F;--c-danger:#EF5350;--c-ok:#4FB37E;--c-warn:#F0A23A;--c-bg:#1A1D21;--c-bg-elev:#24282E;--c-text:#F5F5F5;--c-text-sub:#B8C0C8;--c-on-primary:#08221E;--c-border:#6B7684;--c-shadow:0 2px 12px rgba(0,0,0,.45);--c-p1:#5FD0BC;--c-p2:#E89154;--c-p3:#4FB37E;--c-p4:#EF5350;--c-p5:#B39DDF;--c-p6:#5BCAD6;--c-p7:#E3B85A;--c-p8:#E8A6BD;--c-primary-soft:#1E3B36;--c-accent-soft:#3A2A1C;--c-ok-soft:#1E3329;--c-warn-soft:#3A2E1A;--c-danger-soft:#3A2422;}
+[data-theme="dark"]{--c-primary:#5FD0BC;--c-accent:#E07A2F;--c-danger:#FF7B78;--c-ok:#4FB37E;--c-warn:#F0A23A;--c-bg:#1A1D21;--c-bg-elev:#24282E;--c-text:#F5F5F5;--c-text-sub:#B8C0C8;--c-on-primary:#08221E;--c-border:#6B7684;--c-shadow:0 2px 12px rgba(0,0,0,.45);--c-p1:#5FD0BC;--c-p2:#E89154;--c-p3:#4FB37E;--c-p4:#EF5350;--c-p5:#B39DDF;--c-p6:#5BCAD6;--c-p7:#E3B85A;--c-p8:#E8A6BD;--c-primary-soft:#1E3B36;--c-accent-soft:#3A2A1C;--c-ok-soft:#1E3329;--c-warn-soft:#3A2E1A;--c-danger-soft:#3A2422;}
 [data-theme="dark"] .topbar{background:var(--c-primary);}
 [data-theme="contrast"] .topbar{background:var(--c-primary);}
 [data-theme="contrast"]{--c-primary:#00E5C0;--c-accent:#FFB300;--c-danger:#FF5252;--c-ok:#00E676;--c-warn:#FFC107;--c-bg:#000000;--c-bg-elev:#111111;--c-text:#FFFFFF;--c-text-sub:#E0E0E0;--c-border:#FFFFFF;--c-shadow:0 0 0 2px rgba(255,255,255,.25);--c-on-primary:#000000;--c-p1:#00E5C0;--c-p2:#FFB300;--c-p3:#00E676;--c-p4:#FF5252;--c-p5:#B388FF;--c-p6:#40C4FF;--c-p7:#FFD740;--c-p8:#FF80AB;--c-primary-soft:#00332E;--c-accent-soft:#332600;--c-ok-soft:#003320;--c-warn-soft:#332A00;--c-danger-soft:#330000;}
@@ -2558,6 +2558,7 @@ body.fs-4 .app .tabbar button{font-size:.5em;}
 <div class="about-row">
 <button class="btn orange" id="btnAboutDemo">👀 30 秒看懂康伴（载入演示数据）</button>
 <button class="btn ghost" id="btnGuardDemo">🛡️ 内容风控演示（拒答转诊）</button>
+<button class="btn ghost" id="btnAboutLegal">📄 隐私政策与免责声明</button>
 </div>
 <details class="about-sec">
 <summary>💊 药品知识库来源（1605 种）</summary>
@@ -2605,6 +2606,7 @@ body.fs-4 .app .tabbar button{font-size:.5em;}
 <button class="send" id="btnSend" title="发送" aria-label="发送问题">➤</button>
 </div>
 <div class="asr-tip" id="asrTip"></div>
+<div class="legal-line">以上内容仅供健康参考，不能替代医生诊疗与处方；紧急情况请立即拨打 120。<button type="button" class="legal-line-link" id="chatLegalLink">查看隐私政策与免责声明</button></div>
 <div class="card" id="chatHistoryCard" style="margin-top:10px">
 <div class="card-title">🕓 今日对话回顾 <span class="tag">多轮记忆</span></div>
 <div id="chatHistory" class="chat-history"></div>
@@ -3079,6 +3081,10 @@ body.fs-4 .app .tabbar button{font-size:.5em;}
 <input id="authPwd2" type="password" autocomplete="new-password" aria-label="再次输入密码" placeholder="请再次输入密码">
 </div>
 <div id="authMsg" class="auth-msg"></div>
+<div class="auth-agree">
+<label for="authAgree" class="auth-agree-l"><input type="checkbox" id="authAgree"><span>我已阅读并同意</span></label>
+<button type="button" id="authAgreeLink" class="auth-agree-link">《隐私政策与免责声明》</button>
+</div>
 <div class="auth-btns">
 <button id="authSubmit" class="auth-ok">登录</button>
 <button id="authCancel" class="auth-no">取消</button>
@@ -3136,6 +3142,84 @@ body.fs-4 .app .tabbar button{font-size:.5em;}
 <div class="dialog uc-dialog">
 <h3>👤 用户中心</h3>
 <div id="ucBody"></div>
+</div>
+</div>
+
+<div class="mask" id="legalModal" style="display:none" role="dialog" aria-modal="true" aria-labelledby="legalTitle">
+<div class="dialog legal-dialog">
+<button id="legalCloseX" class="auth-x" aria-label="关闭">×</button>
+<h3 id="legalTitle">📄 隐私政策与免责声明</h3>
+<div class="legal-tabs" role="tablist" aria-label="文档切换">
+<button type="button" id="legalTabPrivacy" class="legal-tab on" role="tab" aria-selected="true">隐私政策</button>
+<button type="button" id="legalTabTerms" class="legal-tab" role="tab" aria-selected="false">免责声明</button>
+</div>
+<div class="legal-body" id="legalPrivacy">
+<div class="legal-easy">
+<b>先用大白话说清楚：</b>
+<ul>
+<li>不登录只体验：您填的药、血压等只存在自己手机里，不会上传。</li>
+<li>登录后：资料存在您自己的账号里，用来换手机同步、让家属查看；别人看不到。</li>
+<li>不卖数据、不推广告；您随时可以导出、清空或删除自己的数据。</li>
+</ul>
+</div>
+<h4>一、适用范围</h4>
+<p>本《隐私政策》适用于“康伴”老年慢病用药辅助智能体（以下简称“本系统”）。健康信息属于敏感个人信息，我们参照《中华人民共和国个人信息保护法》等法律法规的要求，坚持最小必要原则处理您的个人信息。使用本系统前，请您仔细阅读本政策。</p>
+<h4>二、我们收集哪些信息</h4>
+<p>1. 未登录（游客）模式：您在本系统填写的药品、服药打卡、血压血糖、身体不适、紧急联系人等内容，仅保存在您本机浏览器存储中，不会上传至服务器；清除浏览器数据或点击“清空数据”后即不可恢复地删除。</p>
+<p>2. 登录（云端账号）模式：为提供多设备同步与家属查看功能，上述内容以及您注册时填写的昵称、年龄、性别、手机号、邮箱（选填）将保存于您的云端账号下。</p>
+<p>3. 我们不会收集您的通讯录、位置信息、通话记录或相册内容；拍照识药时仅处理您主动拍摄或选择的图片。</p>
+<p>4. 第三方服务说明：当您使用云端语音（语音识别 / 语音合成）或智能问答时，相关文字或语音片段会发送至云服务提供方（包括通义千问等模型与语音服务）进行处理并返回结果，仅用于当次内容的识别、生成与播报。您可在“用户中心 → 语音设置”中关闭“使用云端语音”。</p>
+<h4>三、我们如何使用信息</h4>
+<p>1. 仅用于实现本系统功能：生成用药计划与提醒、展示健康趋势、用药风险提示、周报生成，以及您主动开启的家属通报。</p>
+<p>2. 不会将您的个人信息出售、出租或用于广告推送；未经您同意，不会向无关第三方提供。</p>
+<p>3. 法律法规另有规定或有权机关依法要求的除外。</p>
+<h4>四、存储与安全</h4>
+<p>1. 存储地点：数据存储于本系统所使用的云服务环境中（中华人民共和国境内）。</p>
+<p>2. 保存期限：在您的账号存续期间保存；您删除相应数据或账号后，我们将删除或作匿名化处理。</p>
+<p>3. 保护措施：传输采用 HTTPS 加密；重要信息脱敏展示；实行分级授权管理（家属仅在获得共享后可见）；并持续开展安全审计与缺陷修复。</p>
+<p>4. 提示：互联网环境无法保证绝对安全，请妥善保管您的账号密码，勿向他人透露。</p>
+<h4>五、您的权利</h4>
+<p>1. 查阅与更正：可在“我的 / 用户中心”中查看、修改您的资料。</p>
+<p>2. 导出：可在“我的数据”页导出用药行为数据（CSV）。</p>
+<p>3. 删除：可随时点击“清空数据”删除本机数据；如需删除云端账号及数据，请通过【待补充：联系邮箱】联系我们，我们将及时处理。</p>
+<p>4. 撤回同意：可随时关闭云端语音、家属通知等开关，或停止使用本系统。</p>
+<h4>六、未成年人</h4>
+<p>本系统面向老年慢病人群及其家属，未成年人应在监护人指导下使用。</p>
+<h4>七、政策更新与联系</h4>
+<p>1. 本政策可能随功能调整而更新，更新后将在系统内公布；重大变更将以显著方式提示。</p>
+<p>2. 运营主体：【待补充：开发团队 / 单位名称】　联系邮箱：【待补充】</p>
+</div>
+<div class="legal-body" id="legalTerms" style="display:none">
+<div class="legal-easy">
+<b>先用大白话说清楚：</b>
+<ul>
+<li>康伴是您的“用药小参谋”，不是医生：不能看病、开药、改药方。</li>
+<li>吃药的事，以药品说明书和医生处方为准；拿不准请先问医生或药师。</li>
+<li>突然不舒服（胸口痛、喘不上气、晕倒、大出血等），请马上拨打 120，别等系统回答。</li>
+</ul>
+</div>
+<h4>一、服务性质</h4>
+<p>1. 本系统是一般性健康科普与用药提醒辅助工具，仅提供健康参考信息与提醒服务。</p>
+<p>2. 本系统不提供医疗服务，不进行疾病诊断，不开具处方，不提供治疗方案或用药剂量调整建议，不构成任何形式的医患关系。</p>
+<p>3. 系统展示的药品信息、相互作用提示、风险筛查结果、趋势解读、智能体回答、周报等，均为基于公开药品资料与内置规则自动生成的一般性参考内容，不能替代医生、药师或其他医疗专业人员的诊断与专业意见。</p>
+<h4>二、关于内容准确性</h4>
+<p>1. 药品知识库内容整理自公开药品说明书与药学资料，可能因药品版本、地区差异或更新滞后存在疏漏；智能问答由算法模型生成，可能存在错误或理解偏差。</p>
+<p>2. 任何用药事项（包括剂量、用法、停药、换药、联合用药）均应以药品说明书、医生处方及药师指导为准。用药前请仔细阅读说明书，如有疑问请咨询医生或药师。</p>
+<p>3. 如您发现内容有误，欢迎通过【待补充：联系邮箱】反馈。</p>
+<h4>三、请正确使用</h4>
+<p>1. 请勿依据本系统内容自行增加、减少药量，或自行停药、换药、混合用药。</p>
+<p>2. 对超量用药、擅自停药、代开处方、心理危机等高危问题，本系统将拒绝回答并引导您就医，这是出于安全考虑的保护措施。</p>
+<p>3. 用药后如出现不适，请及时咨询医生或药师，或到医院就诊。</p>
+<h4>四、紧急情况</h4>
+<p>如出现胸痛、呼吸困难、意识障碍、严重出血、剧烈头痛等紧急情况，请立即拨打 120 或前往就近医院急诊，不要等待本系统回复。</p>
+<h4>五、责任说明</h4>
+<p>1. 本系统已尽合理努力保证内容准确与运行稳定，但可能因技术原因出现中断、延迟或内容错误。</p>
+<p>2. 在法律允许的范围内，对于您或家属依据本系统提供的参考信息自行作出决定而产生的后果，本系统不承担诊疗责任；法律法规另有规定的，从其规定。</p>
+<h4>六、其他</h4>
+<p>本声明的解释与适用以中华人民共和国法律为准。</p>
+</div>
+<div class="legal-meta">版本：v1.0　·　生效日期：【待补充】　·　运营主体：【待补充】</div>
+<button type="button" class="btn" id="legalOk" style="margin-top:10px;width:100%">我知道了</button>
 </div>
 </div>
 
@@ -13296,6 +13380,8 @@ next.names.map(function (n) { return esc(n.name) + '（' + esc(n.dose) + '）'; 
   }
   function authMsg(t) { var e = $id('authMsg'); if (e) e.textContent = t || ''; }
   async function submitAuth() {
+    var agreeChk = $id('authAgree');
+    if (agreeChk && !agreeChk.checked) { authMsg('请先阅读并勾选同意《隐私政策与免责声明》'); return; }
     var user = val('authUser'), pwd = val('authPwd');
     if (!user || !pwd) { authMsg('请填写账号和密码'); return; }
     if (pwd.length < 6) { authMsg('密码至少 6 位'); return; }
@@ -13421,6 +13507,7 @@ next.names.map(function (n) { return esc(n.name) + '（' + esc(n.dose) + '）'; 
       '<div class="card-title" style="margin-top:10px">家属联系人</div>' +
       '<div id="ucFam">' + fam + '</div>' +
       '<div class="notice-family">家人可在任意设备打开本应用，用您的账号密码登录，即可查看您的用药、健康与风险记录。</div>' +
+      '<button class="btn ghost" id="ucLegal" style="margin-top:10px;width:100%">📄 隐私政策与免责声明</button>' +
       '<button class="btn orange" id="ucLogout" style="margin-top:14px">退出登录（切换游客演示）</button>';
 
     $id('ucPwdSave').addEventListener('click', function () {
@@ -15586,6 +15673,79 @@ next.names.map(function (n) { return esc(n.name) + '（' + esc(n.dose) + '）'; 
     d.setAttribute('data-ready-at', String(Date.now()));
     try { window.EMC && (EMC.readyAt = Date.now()); } catch (e) {}
   })();
+</script>
+<style>
+/* v55 P2-legal：隐私政策与免责声明弹层（复用 .mask/.dialog 体系） */
+.legal-dialog{max-width:560px;width:94%;max-height:88vh;overflow:auto;position:relative;background:var(--c-bg-elev);color:var(--c-text);border-radius:22px;padding:22px 18px 18px;box-shadow:0 12px 40px rgba(0,0,0,.28);}
+.legal-dialog h3{margin:0 0 6px;font-family:var(--font-display);letter-spacing:1px;font-size:1.05em;padding-right:46px;}
+/* 全局脚本会给每个 .mask 注入固定定位的 .kb-close（居屏幕右上）；本弹窗已有自带 ×，避免双 × 重叠 */
+#legalModal > .kb-close{display:none!important;}
+.legal-tabs{display:flex;gap:10px;margin:8px 0 10px;position:sticky;top:0;z-index:2;background:var(--c-bg-elev);padding:4px 0;}
+.legal-tab{flex:1;min-height:48px;border:2px solid var(--c-border);border-radius:999px;background:var(--c-bg);color:var(--c-text-sub);font-weight:800;font-size:.95em;cursor:pointer;}
+.legal-tab.on{border-color:var(--c-primary);background:var(--c-primary-soft);color:var(--c-primary);}
+.legal-body{font-size:.9em;line-height:1.75;}
+.legal-body h4{margin:14px 0 4px;color:var(--c-primary);font-size:.95em;}
+.legal-body p{margin:4px 0;}
+.legal-easy{background:var(--c-bg);border:1.5px dashed var(--c-border);border-radius:16px;padding:12px 14px;margin:6px 0 10px;}
+.legal-easy ul{margin:6px 0 0;padding-left:20px;}
+.legal-easy li{margin:4px 0;}
+/* v55-legal：暗色下默认填充按钮改主色平涂（渐变深端与深墨前景仅 ~2.4-3.0:1，平涂 8.93:1） */
+[data-theme="dark"] .btn:not(.gray):not(.ghost):not(.orange){background:var(--c-primary);}
+.legal-meta{margin-top:14px;padding-top:10px;border-top:1px dashed var(--c-border);font-size:.78em;color:var(--c-text-sub);line-height:1.6;}
+/* 聊天页底部免责小字（常驻可见） */
+.legal-line{margin:8px 2px 2px;font-size:.72em;line-height:1.55;color:var(--c-text-sub);text-align:center;}
+.legal-line-link{background:none;border:0;padding:4px 2px;color:var(--c-primary);font-weight:800;text-decoration:underline;font-size:1em;cursor:pointer;min-height:44px;}
+/* 登录/注册弹窗的同意勾选行 */
+.auth-agree{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;margin:6px 0 4px;}
+.auth-agree-l{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;}
+.auth-agree-l input{width:24px;height:24px;flex:0 0 24px;accent-color:var(--c-primary);}
+.auth-agree-link{background:none;border:0;padding:6px 2px;min-height:44px;color:var(--c-primary);font-weight:800;text-decoration:underline;font-size:.95em;cursor:pointer;}
+</style>
+<script>
+/* v55：隐私政策与免责声明弹层控制 + 各入口接线（独立脚本，不依赖主模块作用域） */
+(function () {
+  var m = document.getElementById('legalModal');
+  if (!m) return;
+  var pBox = document.getElementById('legalPrivacy');
+  var tBox = document.getElementById('legalTerms');
+  var tabP = document.getElementById('legalTabPrivacy');
+  var tabT = document.getElementById('legalTabTerms');
+  function showTab(which) {
+    var priv = which !== 'terms';
+    if (pBox) pBox.style.display = priv ? '' : 'none';
+    if (tBox) tBox.style.display = priv ? 'none' : '';
+    if (tabP) { tabP.classList.toggle('on', priv); tabP.setAttribute('aria-selected', priv ? 'true' : 'false'); }
+    if (tabT) { tabT.classList.toggle('on', !priv); tabT.setAttribute('aria-selected', !priv ? 'true' : 'false'); }
+    try { m.querySelector('.legal-dialog').scrollTop = 0; } catch (e) {}
+  }
+  function openLegal(tab) {
+    showTab(tab);
+    m.style.display = 'flex';
+    try { m.querySelector('.legal-dialog').scrollTop = 0; } catch (e) {}
+  }
+  function closeLegal() {
+    m.style.display = 'none';
+  }
+  window.__kbOpenLegal = openLegal;
+  window.__kbCloseLegal = closeLegal;
+
+  var cx = document.getElementById('legalCloseX'); if (cx) cx.addEventListener('click', closeLegal);
+  var ok = document.getElementById('legalOk'); if (ok) ok.addEventListener('click', closeLegal);
+  if (tabP) tabP.addEventListener('click', function () { showTab('privacy'); });
+  if (tabT) tabT.addEventListener('click', function () { showTab('terms'); });
+  m.addEventListener('click', function (e) { if (e.target === m) closeLegal(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && m.style.display !== 'none') closeLegal(); });
+
+  /* 委托绑定：关于卡 / 聊天页小字 / 登录弹窗 / 用户中心（后两者动态渲染） */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('#btnAboutLegal')) { openLegal('privacy'); return; }
+    if (t.closest('#chatLegalLink')) { openLegal('privacy'); return; }
+    if (t.closest('#authAgreeLink')) { e.preventDefault(); openLegal('privacy'); return; }
+    if (t.closest('#ucLegal')) { openLegal('privacy'); return; }
+  });
+})();
 </script>
 </body>
 </html>
